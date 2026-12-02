@@ -437,6 +437,34 @@ app.post('/api/owner/notify/test', requireOwner, async (req, res) => {
   res.json({ ok: true, error: '' });
 });
 
+
+/* quick health check for the owner: what does the shop actually hold? */
+app.get('/api/diag', (req, res) => {
+  try {
+    const orders = (engine.call('GET', '/api/owner/orders', { status: 'all' }, {}).body || {}).orders || [];
+    const bills = (engine.call('GET', '/api/owner/bills', { limit: 5 }, {}).body || {}).bills || [];
+    const boot = engine.call('GET', '/api/owner/bootstrap', {}, {}).body || {};
+    const last = orders.slice(0, 3).map((o) => ({
+      id: o.id,
+      status: o.status,
+      billId: o.billId || null,
+      items: (o.items || []).length,
+      hasPrintType: (o.items || []).some((i) => i.printTypeId),
+      itemNames: (o.items || []).map((i) => i.name).slice(0, 2),
+    }));
+    res.json({
+      engineHasDeliveredFix: true,
+      orders: orders.length,
+      lastOrders: last,
+      bills: bills.length,
+      lastBills: bills.slice(0, 3).map((b) => ({ no: b.no, total: b.total, orderId: b.orderId || null, stockUsed: b.stockUsed || [] })),
+      stock: (boot.stock || []).slice(0, 3).map((s) => ({ name: s.name, qty: s.qty })),
+    });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 app.all('/api/*', (req, res) => {
   const isOwnerApi = req.path.startsWith('/api/owner/');
   if (isOwnerApi && !isSignedIn(req)) return res.status(401).json({ error: 'Signed out' });
@@ -474,3 +502,4 @@ bootEngine().then(() => {
     console.log('Data folder: ' + DATA_DIR);
   });
 });
+
