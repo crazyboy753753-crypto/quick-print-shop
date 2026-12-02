@@ -1080,9 +1080,10 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
 
     <div class="card">
       <div class="card-head"><h2>Passport size photo</h2></div>
-      <label class="field"><span class="lbl">Photo</span><input type="file" id="ppFile" accept="image/*" /></label>
+      <label class="field"><span class="lbl">Photos</span><input type="file" id="ppFile" accept="image/*" multiple /></label>
+      <div id="ppList" class="small" style="margin-bottom:8px"></div>
       <div class="grid-2">
-        <label class="field"><span class="lbl">How many pieces</span><input type="number" id="ppCount" value="5" min="1" max="40" /></label>
+        <label class="field"><span class="lbl">Pieces per photo</span><input type="number" id="ppCount" value="5" min="1" max="40" /></label>
         <label class="field"><span class="lbl">Background</span>
           <select id="ppBg">
             <option value="none">Keep original</option>
@@ -1095,7 +1096,8 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" id="ppBuild">Make sheet</button>
         <button class="btn primary" id="ppPrint">Print</button>
-        <button class="btn ghost" id="ppClear">Remove photo</button>
+        <button class="btn" id="ppMore">Add more photo</button>
+        <button class="btn ghost" id="ppClear">Remove all</button>
       </div>
       <div class="canvas-wrap"><canvas id="ppCanvas"></canvas></div>
     </div>
@@ -6705,7 +6707,7 @@ checkSession();
   const PASSPORT = { w: mm(35), h: mm(45) };
   const AADHAAR = { w: mm(85.6), h: mm(54) };
 
-  const state = { ppImg: null, adFront: null, adBack: null, ppUrl: '', adUrl: '' };
+  const state = { ppPhotos: [], adFront: null, adBack: null, ppUrl: '', adUrl: '' };
 
   function loadImage(file, done) {
     const reader = new FileReader();
@@ -6896,7 +6898,7 @@ checkSession();
   }
 
   async function buildPassport() {
-    const count = Math.max(1, Math.min(40, Number(document.getElementById('ppCount').value) || 5));
+    const defaultCount = Math.max(1, Math.min(40, Number(document.getElementById('ppCount').value) || 5));
     const colour = document.getElementById('ppBg').value;
     const canvas = document.getElementById('ppCanvas');
     canvas.width = A4.w;
@@ -6904,31 +6906,60 @@ checkSession();
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, A4.w, A4.h);
-    if (!state.ppImg) {
+
+    if (!state.ppPhotos.length) {
       ctx.fillStyle = '#9aa2b5';
       ctx.font = '40px Arial';
-      ctx.fillText('Choose a photo first', mm(20), mm(30));
+      ctx.fillText('Add a photo first', mm(20), mm(30));
+      state.ppUrl = canvas.toDataURL('image/jpeg', 0.92);
       return;
     }
-    let prepared = null;
-    if (colour !== 'none') prepared = await aiCutout(state.ppImg, colour);
-    if (!prepared) prepared = paintBackground(state.ppImg, colour);
+
+    const statusBox = document.getElementById('ppStatus');
+    const queue = [];
+    for (const entry of state.ppPhotos) {
+      const count = Math.max(1, Math.min(40, entry.count || defaultCount));
+      let prepared = entry.prepared && entry.preparedColour === colour ? entry.prepared : null;
+      if (!prepared) {
+        if (statusBox) statusBox.textContent = 'Background hata raha hoon… (' + state.ppPhotos.length + ' photo)';
+        if (colour !== 'none') prepared = await aiCutout(entry.img, colour);
+        if (!prepared) prepared = paintBackground(entry.img, colour);
+        entry.prepared = prepared;
+        entry.preparedColour = colour;
+      }
+      for (let i = 0; i < count; i++) queue.push(prepared);
+    }
+    if (statusBox) statusBox.textContent = state.ppPhotos.length + ' photo · ' + queue.length + ' pieces';
+
     const gap = mm(5);
     const perRow = Math.max(1, Math.floor((A4.w - mm(14) + gap) / (PASSPORT.w + gap)));
     let placed = 0;
     let row = 0;
-    while (placed < count) {
-      const inRow = Math.min(perRow, count - placed);
+    while (placed < queue.length) {
+      const inRow = Math.min(perRow, queue.length - placed);
       const rowWidth = inRow * PASSPORT.w + (inRow - 1) * gap;
       const startX = Math.round((A4.w - rowWidth) / 2);
       const y = mm(15) + row * (PASSPORT.h + gap);
       for (let i = 0; i < inRow; i++) {
-        drawCover(ctx, prepared, { x: startX + i * (PASSPORT.w + gap), y, w: PASSPORT.w, h: PASSPORT.h });
+        drawCover(ctx, queue[placed + i], { x: startX + i * (PASSPORT.w + gap), y, w: PASSPORT.w, h: PASSPORT.h });
       }
       placed += inRow;
       row++;
     }
     state.ppUrl = canvas.toDataURL('image/jpeg', 0.92);
+  }
+
+  function renderPpList() {
+    const box = document.getElementById('ppList');
+    if (!box) return;
+    if (!state.ppPhotos.length) { box.innerHTML = '<span class="muted">Abhi koi photo nahi</span>'; return; }
+    box.innerHTML = state.ppPhotos.map((p, i) => `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <img src="${p.img.src}" style="width:38px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line)" />
+        <span style="flex:1">Photo ${i + 1}</span>
+        <input type="number" min="1" max="40" value="${p.count}" data-ppcount="${i}" style="width:64px;padding:6px;border:1px solid var(--line);border-radius:8px" />
+        <button class="btn small ghost" data-ppremove="${i}" type="button">×</button>
+      </div>`).join('');
   }
 
   /* trims the photo down to the card itself (the rest of the frame is dropped) */
@@ -7032,10 +7063,40 @@ checkSession();
   }
 
   document.getElementById('ppFile').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    loadImage(file, (img) => { state.ppImg = img; buildPassport(); });
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const defaultCount = Math.max(1, Math.min(40, Number(document.getElementById('ppCount').value) || 5));
+    let pending = files.length;
+    files.forEach((file) => {
+      loadImage(file, (img) => {
+        state.ppPhotos.push({ img, count: defaultCount });
+        pending--;
+        if (pending === 0) { renderPpList(); buildPassport(); }
+      });
+    });
+    e.target.value = '';
   });
+
+  const ppMore = document.getElementById('ppMore');
+  if (ppMore) ppMore.addEventListener('click', () => document.getElementById('ppFile').click());
+
+  const ppList = document.getElementById('ppList');
+  if (ppList) {
+    ppList.addEventListener('input', (e) => {
+      const idx = e.target.getAttribute('data-ppcount');
+      if (idx === null) return;
+      const entry = state.ppPhotos[Number(idx)];
+      if (entry) entry.count = Math.max(1, Math.min(40, Number(e.target.value) || 1));
+      buildPassport();
+    });
+    ppList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ppremove]');
+      if (!btn) return;
+      state.ppPhotos.splice(Number(btn.getAttribute('data-ppremove')), 1);
+      renderPpList();
+      buildPassport();
+    });
+  }
   document.getElementById('adFront').addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
@@ -7052,15 +7113,16 @@ checkSession();
   document.getElementById('ppBuild').addEventListener('click', buildPassport);
   document.getElementById('adBuild').addEventListener('click', buildAadhaar);
   document.getElementById('ppClear').addEventListener('click', () => {
-    state.ppImg = null;
+    state.ppPhotos = [];
     state.ppUrl = '';
     document.getElementById('ppFile').value = '';
+    renderPpList();
     const c = document.getElementById('ppCanvas');
     c.width = 600; c.height = 300;
     const ctx = c.getContext('2d');
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
     ctx.fillStyle = '#9aa2b5'; ctx.font = '26px Arial';
-    ctx.fillText('Photo removed — choose a new photo', 20, 60);
+    ctx.fillText('Photos removed', 20, 60);
     if (window.toast) toast('Photo removed');
   });
 
