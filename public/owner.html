@@ -510,7 +510,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
 .nav-item:active { opacity: .7; }
 
 .canvas-wrap { margin-top: 12px; background: #eef0f6; border-radius: 12px; padding: 10px; display: flex; justify-content: center; }
-.canvas-wrap canvas { display: block; max-height: 320px; max-width: 100%; width: auto; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(20,22,28,.08); }
+.canvas-wrap canvas { display: block; max-height: 230px; max-width: 100%; width: auto; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(20,22,28,.08); }
 
 /* screens sit inside the shell */
 .app-main .card { margin-top: 0; margin-bottom: 12px; }
@@ -1072,7 +1072,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
     </section>
 
     <!-- ========================================================= udhar -->
-    <section id="tab-format" class="screen hidden">
+    <section id="tab-format" class="screen hidden" style="padding-bottom:96px">
     <div class="screen-head">
       <h1>Print format</h1>
       <p>Passport photos and Aadhaar cards, ready to print on A4.</p>
@@ -6774,7 +6774,13 @@ checkSession();
           const pctx = person.getContext('2d');
           pctx.drawImage(res.image, 0, 0, w, h);
           pctx.globalCompositeOperation = 'destination-in';
-          pctx.drawImage(res.segmentationMask, 0, 0, w, h);
+          const soft = document.createElement('canvas');
+          soft.width = w;
+          soft.height = h;
+          const sctx = soft.getContext('2d');
+          sctx.filter = 'blur(2px)';
+          sctx.drawImage(res.segmentationMask, 0, 0, w, h);
+          pctx.drawImage(soft, 0, 0);
 
           ctx.drawImage(person, 0, 0);
           resolve(true);
@@ -6925,6 +6931,63 @@ checkSession();
     state.ppUrl = canvas.toDataURL('image/jpeg', 0.92);
   }
 
+  /* trims the photo down to the card itself (the rest of the frame is dropped) */
+  function autoCropCard(img) {
+    try {
+      const maxSide = 1200;
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+
+      const pick = (x, y) => {
+        const p = (y * w + x) * 4;
+        return [data[p], data[p + 1], data[p + 2]];
+      };
+      const samples = [];
+      for (let x = 0; x < w; x += Math.max(1, Math.round(w / 40))) { samples.push(pick(x, 0)); samples.push(pick(x, h - 1)); }
+      for (let y = 0; y < h; y += Math.max(1, Math.round(h / 40))) { samples.push(pick(0, y)); samples.push(pick(w - 1, y)); }
+      const avg = samples.reduce((a, c) => [a[0] + c[0], a[1] + c[1], a[2] + c[2]], [0, 0, 0]).map((v) => v / samples.length);
+
+      const rows = new Uint32Array(h);
+      const cols = new Uint32Array(w);
+      let total = 0;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const p = (y * w + x) * 4;
+          const dr = data[p] - avg[0], dg = data[p + 1] - avg[1], db = data[p + 2] - avg[2];
+          if (Math.sqrt(dr * dr + dg * dg + db * db) > 70) { rows[y]++; cols[x]++; total++; }
+        }
+      }
+      if (total < w * h * 0.12) return canvas;
+
+      const rowLimit = Math.max(2, Math.round(w * 0.06));
+      const colLimit = Math.max(2, Math.round(h * 0.06));
+      let top = 0, bottom = h - 1, left = 0, right = w - 1;
+      while (top < h && rows[top] < rowLimit) top++;
+      while (bottom > top && rows[bottom] < rowLimit) bottom--;
+      while (left < w && cols[left] < colLimit) left++;
+      while (right > left && cols[right] < colLimit) right--;
+
+      const cw = right - left + 1;
+      const ch = bottom - top + 1;
+      if (cw < w * 0.25 || ch < h * 0.15) return canvas;
+
+      const out = document.createElement('canvas');
+      out.width = cw;
+      out.height = ch;
+      out.getContext('2d').drawImage(canvas, left, top, cw, ch, 0, 0, cw, ch);
+      return out;
+    } catch (e) {
+      return null;
+    }
+  }
+
   async function buildAadhaar() {
     const copies = Math.max(1, Math.min(4, Number(document.getElementById('adCount').value) || 1));
     const canvas = document.getElementById('adCanvas');
@@ -6944,8 +7007,8 @@ checkSession();
     const startX = Math.round((A4.w - totalW) / 2);
     for (let c = 0; c < copies; c++) {
       const y = mm(15) + c * (AADHAAR.h + mm(6));
-      if (state.adFront) drawCover(ctx, state.adFront, { x: startX, y, w: AADHAAR.w, h: AADHAAR.h });
-      if (state.adBack) drawCover(ctx, state.adBack, { x: startX + AADHAAR.w + gap, y, w: AADHAAR.w, h: AADHAAR.h });
+      if (state.adFront) drawCover(ctx, autoCropCard(state.adFront) || state.adFront, { x: startX, y, w: AADHAAR.w, h: AADHAAR.h });
+      if (state.adBack) drawCover(ctx, autoCropCard(state.adBack) || state.adBack, { x: startX + AADHAAR.w + gap, y, w: AADHAAR.w, h: AADHAAR.h });
     }
     state.adUrl = canvas.toDataURL('image/jpeg', 0.92);
   }
