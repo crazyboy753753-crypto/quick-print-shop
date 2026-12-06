@@ -1,0 +1,1792 @@
+{
+  "app": "LAKSHYA X",
+  "version": 1,
+  "batch": "2026-12-batch1",
+  "updated": "2026-12-06",
+  "subjects": [
+    {
+      "id": "phy",
+      "chapters": [
+        {
+          "id": "phy1",
+          "q": [
+            [
+              "The radius of curvature of a convex mirror of focal length 20 cm is:",
+              "20 सेमी फोकस दूरी वाले उत्तल दर्पण की वक्रता त्रिज्या है:",
+              "10 cm|20 cm|40 cm|60 cm",
+              "10 सेमी|20 सेमी|40 सेमी|60 सेमी",
+              2,
+              "R = 2f = 40 cm.",
+              "R = 2f = 40 सेमी।"
+            ],
+            [
+              "When an object is placed at the focus of a concave mirror, the image forms at:",
+              "वस्तु अवतल दर्पण के फोकस पर रखी हो तो प्रतिबिंब बनता है:",
+              "The focus|The centre of curvature|Infinity|The pole",
+              "फोकस पर|वक्रता केंद्र पर|अनंत पर|ध्रुव पर",
+              2,
+              "Rays become parallel, so the image is at infinity.",
+              "किरणें समांतर हो जाती हैं, इसलिए प्रतिबिंब अनंत पर बनता है।"
+            ],
+            [
+              "A lens of power -2 D has focal length:",
+              "-2 D क्षमता वाले लेंस की फोकस दूरी है:",
+              "-0.5 m|0.5 m|-2 m|2 m",
+              "-0.5 मी|0.5 मी|-2 मी|2 मी",
+              0,
+              "f = 1/P = 1/(-2) = -0.5 m.",
+              "f = 1/P = 1/(-2) = -0.5 मी।"
+            ],
+            [
+              "Light travels fastest in:",
+              "प्रकाश सबसे तेज़ चलता है:",
+              "Water|Glass|Vacuum|Diamond",
+              "जल|काँच|निर्वात|हीरा",
+              2,
+              "Vacuum has the least optical density.",
+              "निर्वात का प्रकाशिक घनत्व सबसे कम है।"
+            ],
+            [
+              "If magnification m = -1, the image is:",
+              "यदि आवर्धन m = -1 है तो प्रतिबिंब है:",
+              "Same size and inverted|Enlarged and erect|Small and erect|Same size and erect",
+              "समान आकार व उल्टा|बड़ा व सीधा|छोटा व सीधा|समान आकार व सीधा",
+              0,
+              "Negative sign shows inversion, |m|=1 shows same size.",
+              "ऋण चिह्न उल्टा होना और |m|=1 समान आकार दर्शाता है।"
+            ]
+          ]
+        },
+        {
+          "id": "phy2",
+          "q": [
+            [
+              "The colour of light having the longest wavelength is:",
+              "सबसे अधिक तरंगदैर्घ्य वाले प्रकाश का रंग है:",
+              "Violet|Blue|Green|Red",
+              "बैंगनी|नीला|हरा|लाल",
+              3,
+              "Red has the longest wavelength in the visible spectrum.",
+              "दृश्य वर्णक्रम में लाल का तरंगदैर्घ्य सबसे अधिक है।"
+            ],
+            [
+              "The part of the eye that contains light sensitive cells is the:",
+              "नेत्र का वह भाग जिसमें प्रकाश-संवेदी कोशिकाएँ होती हैं:",
+              "Cornea|Iris|Retina|Pupil",
+              "कॉर्निया|आइरिस|रेटिना|पुतली",
+              2,
+              "The retina carries rods and cones.",
+              "रेटिना में शलाकाएँ व शंकु होते हैं।"
+            ],
+            [
+              "The sun appears reddish at sunrise because:",
+              "सूर्योदय पर सूर्य लाल दिखता है क्योंकि:",
+              "Red light is brighter|Blue light is scattered away over a long path|The sun is cooler|Red light is reflected",
+              "लाल प्रकाश चमकीला है|लंबे पथ पर नीला प्रकाश प्रकीर्णित हो जाता है|सूर्य ठंडा है|लाल प्रकाश परावर्तित होता है",
+              1,
+              "Longer path scatters away blue, so red reaches us.",
+              "लंबा पथ नीले को प्रकीर्णित कर देता है, इसलिए लाल पहुँचता है।"
+            ],
+            [
+              "Presbyopia occurs because:",
+              "प्रेसबायोपिया किस कारण होता है:",
+              "The retina is damaged|The eye lens loses flexibility with age|The cornea becomes opaque|The pupil becomes small",
+              "रेटिना क्षतिग्रस्त हो जाती है|उम्र के साथ नेत्र लेंस की लचीलापन कम हो जाता है|कॉर्निया अपारदर्शी हो जाता है|पुतली छोटी हो जाती है",
+              1,
+              "Ciliary muscles weaken and the lens cannot accommodate.",
+              "सिलियरी मांसपेशियाँ कमजोर हो जाती हैं और लेंस समंजन नहीं कर पाता।"
+            ]
+          ]
+        },
+        {
+          "id": "phy3",
+          "q": [
+            [
+              "The SI unit of potential difference is:",
+              "विभवांतर का SI मात्रक है:",
+              "Ampere|Volt|Ohm|Watt",
+              "ऐम्पियर|वोल्ट|ओम|वाट",
+              1,
+              "One volt is one joule per coulomb.",
+              "एक वोल्ट एक जूल प्रति कूलॉम है।"
+            ],
+            [
+              "Two resistors of 4 ohm each are connected in series across a 12 V battery. The current is:",
+              "4 ओम के दो प्रतिरोध 12 V बैटरी के साथ श्रेणीक्रम में हैं। धारा है:",
+              "1.5 A|3 A|6 A|0.5 A",
+              "1.5 A|3 A|6 A|0.5 A",
+              0,
+              "R = 8 ohm, so I = 12/8 = 1.5 A.",
+              "R = 8 ओम, अतः I = 12/8 = 1.5 A।"
+            ],
+            [
+              "The wire used in a fuse has:",
+              "फ्यूज में प्रयुक्त तार का होता है:",
+              "High melting point|Low melting point|High resistance and high melting point|No resistance",
+              "उच्च गलनांक|निम्न गलनांक|उच्च प्रतिरोध व उच्च गलनांक|कोई प्रतिरोध नहीं",
+              1,
+              "It must melt quickly on excess current.",
+              "अधिक धारा पर इसे शीघ्र पिघलना चाहिए।"
+            ],
+            [
+              "Electric energy consumed in homes is measured in:",
+              "घरों में खपत विद्युत ऊर्जा मापी जाती है:",
+              "Joule|Watt|Kilowatt hour|Volt",
+              "जूल|वाट|किलोवाट घंटा|वोल्ट",
+              2,
+              "1 kWh is one unit of electricity.",
+              "1 kWh बिजली की एक यूनिट है।"
+            ]
+          ]
+        },
+        {
+          "id": "phy4",
+          "q": [
+            [
+              "Magnetic field lines of a magnet:",
+              "चुंबक की क्षेत्र रेखाएँ:",
+              "Intersect each other|Never intersect|Are always straight|Start from the south pole outside",
+              "एक-दूसरे को काटती हैं|कभी नहीं काटतीं|सदैव सीधी होती हैं|बाहर दक्षिण ध्रुव से शुरू होती हैं",
+              1,
+              "Two field lines cannot cross, else the field would have two directions at one point.",
+              "दो क्षेत्र रेखाएँ नहीं काट सकतीं, अन्यथा एक बिंदु पर क्षेत्र की दो दिशाएँ हो जातीं।"
+            ],
+            [
+              "An AC generator uses:",
+              "प्रत्यावर्ती धारा जनित्र में प्रयोग होता है:",
+              "Split ring|Slip rings|Commutator|Fuse",
+              "विभाजित वलय|स्लिप रिंग|दिक्परिवर्तक|फ्यूज",
+              1,
+              "Slip rings keep the current alternating.",
+              "स्लिप रिंग धारा को प्रत्यावर्ती रखते हैं।"
+            ],
+            [
+              "An electromagnet loses its magnetism when:",
+              "विद्युत चुंबक अपना चुंबकत्व कब खो देता है:",
+              "The core is iron|The current is switched off|The coil is long|The voltage rises",
+              "क्रोड लोहे का हो|धारा बंद कर दी जाए|कुंडली लंबी हो|वोल्टता बढ़े",
+              1,
+              "Soft iron loses magnetism as soon as current stops.",
+              "धारा रुकते ही मृदु लोहा चुंबकत्व खो देता है।"
+            ],
+            [
+              "The strength of a magnetic field is shown by:",
+              "चुंबकीय क्षेत्र की प्रबलता किससे पता चलती है:",
+              "Length of the magnet|Closeness of field lines|Colour of the magnet|Weight of the magnet",
+              "चुंबक की लंबाई|क्षेत्र रेखाओं का पास होना|चुंबक का रंग|चुंबक का भार",
+              1,
+              "Crowded lines mean a strong field.",
+              "पास-पास रेखाएँ प्रबल क्षेत्र दर्शाती हैं।"
+            ]
+          ]
+        },
+        {
+          "id": "phy5",
+          "q": [
+            [
+              "A solar water heater works by:",
+              "सौर जल तापक किस सिद्धांत पर काम करता है:",
+              "Converting light to electricity|Absorbing heat on a black surface|Using wind energy|Burning biogas",
+              "प्रकाश को बिजली में बदलना|काली सतह पर ऊष्मा सोखना|पवन ऊर्जा का उपयोग|बायोगैस जलाना",
+              1,
+              "Black surfaces absorb the most heat.",
+              "काली सतह सबसे अधिक ऊष्मा सोखती है।"
+            ],
+            [
+              "Which of the following is a renewable source of energy?",
+              "निम्न में से कौन नवीकरणीय ऊर्जा स्रोत है:",
+              "Coal|Petroleum|Wind|Natural gas",
+              "कोयला|पेट्रोलियम|पवन|प्राकृतिक गैस",
+              2,
+              "Wind is continuously available.",
+              "पवन निरंतर उपलब्ध रहती है।"
+            ],
+            [
+              "Biogas is mainly produced from:",
+              "बायोगैस मुख्यतः किससे बनती है:",
+              "Coal|Cow dung and plant waste|Petroleum|Uranium",
+              "कोयला|गोबर व पादप कचरा|पेट्रोलियम|यूरेनियम",
+              1,
+              "Anaerobic digestion of biomass gives biogas.",
+              "जैव-पदार्थ के अवायवीय विघटन से बायोगैस बनती है।"
+            ],
+            [
+              "A nuclear power plant works on:",
+              "नाभिकीय विद्युत संयंत्र किस पर कार्य करता है:",
+              "Fusion of hydrogen|Fission of uranium|Burning of coal|Tidal energy",
+              "हाइड्रोजन का संलयन|यूरेनियम का विखंडन|कोयले का दहन|ज्वारीय ऊर्जा",
+              1,
+              "Controlled fission releases heat, which makes steam.",
+              "नियंत्रित विखंडन से ऊष्मा निकलती है जो भाप बनाती है।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem",
+      "chapters": [
+        {
+          "id": "chem1",
+          "q": [
+            [
+              "Oxidation is the:",
+              "उपचयन क्या है:",
+              "Gain of oxygen|Loss of oxygen|Gain of hydrogen|Loss of electrons only",
+              "ऑक्सीजन का योग|ऑक्सीजन का ह्रास|हाइड्रोजन का योग|केवल इलेक्ट्रॉन का ह्रास",
+              0,
+              "Gain of oxygen or loss of hydrogen is oxidation.",
+              "ऑक्सीजन का योग या हाइड्रोजन का ह्रास उपचयन है।"
+            ],
+            [
+              "In Zn + 2HCl gives ZnCl2 + H2, the coefficient of HCl is:",
+              "Zn + 2HCl से ZnCl2 + H2 में HCl का गुणांक है:",
+              "1|2|3|4",
+              "1|2|3|4",
+              1,
+              "Two HCl molecules balance two hydrogen and two chlorine atoms.",
+              "दो HCl अणु दो हाइड्रोजन व दो क्लोरीन परमाणु संतुलित करते हैं।"
+            ],
+            [
+              "The insoluble solid formed in a double displacement reaction is called a:",
+              "द्वि-विस्थापन अभिक्रिया में बनने वाला अविलेय ठोस कहलाता है:",
+              "Gas|Precipitate|Solution|Catalyst",
+              "गैस|अवक्षेप|विलयन|उत्प्रेरक",
+              1,
+              "It settles down in the solution.",
+              "यह विलयन में नीचे बैठ जाता है।"
+            ],
+            [
+              "Photosynthesis is an example of:",
+              "प्रकाश संश्लेषण किसका उदाहरण है:",
+              "Exothermic reaction|Endothermic reaction|Displacement reaction|Neutralisation",
+              "ऊष्माक्षेपी अभिक्रिया|ऊष्माशोषी अभिक्रिया|विस्थापन अभिक्रिया|उदासीनीकरण",
+              1,
+              "It absorbs light energy.",
+              "यह प्रकाश ऊर्जा अवशोषित करता है।"
+            ]
+          ]
+        },
+        {
+          "id": "chem2",
+          "q": [
+            [
+              "Lemon juice has a pH of about:",
+              "नींबू के रस का pH लगभग है:",
+              "2|7|9|14",
+              "2|7|9|14",
+              0,
+              "It is acidic, so the pH is below 7.",
+              "यह अम्लीय है, इसलिए pH 7 से कम है।"
+            ],
+            [
+              "A base turns red litmus:",
+              "क्षार लाल लिटमस को किस रंग में बदलता है:",
+              "Red|Blue|Colourless|Yellow",
+              "लाल|नीला|रंगहीन|पीला",
+              1,
+              "Bases turn red litmus blue.",
+              "क्षार लाल लिटमस को नीला करते हैं।"
+            ],
+            [
+              "The acid present in vinegar is:",
+              "सिरके में उपस्थित अम्ल है:",
+              "Citric acid|Ethanoic acid|Hydrochloric acid|Sulphuric acid",
+              "सिट्रिक अम्ल|एथेनॉइक अम्ल|हाइड्रोक्लोरिक अम्ल|सल्फ्यूरिक अम्ल",
+              1,
+              "Vinegar is dilute ethanoic acid.",
+              "सिरका तनु एथेनॉइक अम्ल है।"
+            ],
+            [
+              "The pH of human blood is about:",
+              "मानव रक्त का pH लगभग है:",
+              "5.5|6.4|7.4|8.4",
+              "5.5|6.4|7.4|8.4",
+              2,
+              "Blood is slightly basic.",
+              "रक्त हल्का क्षारीय है।"
+            ]
+          ]
+        },
+        {
+          "id": "chem3",
+          "q": [
+            [
+              "Which metal reacts vigorously with cold water?",
+              "कौन-सी धातु ठंडे जल से तेज़ अभिक्रिया करती है:",
+              "Iron|Sodium|Copper|Gold",
+              "लोहा|सोडियम|ताँबा|सोना",
+              1,
+              "Sodium reacts with cold water to give hydrogen.",
+              "सोडियम ठंडे जल से अभिक्रिया कर हाइड्रोजन देता है।"
+            ],
+            [
+              "Which non-metal is used in fertilisers?",
+              "कौन-सी अधातु उर्वरकों में प्रयोग होती है:",
+              "Sulphur|Nitrogen|Iodine|Carbon",
+              "सल्फर|नाइट्रोजन|आयोडीन|कार्बन",
+              1,
+              "Nitrogen is essential for plant growth.",
+              "नाइट्रोजन पौधों की वृद्धि के लिए आवश्यक है।"
+            ],
+            [
+              "Steel is an alloy of:",
+              "इस्पात किसकी मिश्रातु है:",
+              "Copper and zinc|Iron and carbon|Aluminium and copper|Lead and tin",
+              "ताँबा व जस्ता|लोहा व कार्बन|एल्युमिनियम व ताँबा|सीसा व टिन",
+              1,
+              "Steel is iron with a small amount of carbon.",
+              "इस्पात थोड़े कार्बन के साथ लोहा है।"
+            ],
+            [
+              "Bauxite is the ore of:",
+              "बॉक्साइट किसका अयस्क है:",
+              "Iron|Aluminium|Copper|Zinc",
+              "लोहा|एल्युमिनियम|ताँबा|जस्ता",
+              1,
+              "Aluminium is extracted from bauxite.",
+              "एल्युमिनियम बॉक्साइट से निकाला जाता है।"
+            ]
+          ]
+        },
+        {
+          "id": "chem4",
+          "q": [
+            [
+              "The functional group -OH is called:",
+              "क्रियात्मक समूह -OH कहलाता है:",
+              "Aldehyde|Alcohol|Ketone|Carboxylic acid",
+              "एल्डिहाइड|एल्कोहॉल|कीटोन|कार्बोक्सिलिक अम्ल",
+              1,
+              "Compounds with -OH are alcohols.",
+              "-OH वाले यौगिक एल्कोहॉल हैं।"
+            ],
+            [
+              "The number of carbon atoms in ethane is:",
+              "एथेन में कार्बन परमाणुओं की संख्या है:",
+              "1|2|3|4",
+              "1|2|3|4",
+              1,
+              "C2H6 has two carbon atoms.",
+              "C2H6 में दो कार्बन परमाणु हैं।"
+            ],
+            [
+              "The catalyst used in the hydrogenation of vegetable oil is:",
+              "वनस्पति तेल के हाइड्रोजनीकरण में प्रयुक्त उत्प्रेरक है:",
+              "Iron|Nickel|Copper|Zinc",
+              "लोहा|निकल|ताँबा|जस्ता",
+              1,
+              "Nickel speeds up the addition of hydrogen.",
+              "निकल हाइड्रोजन के योग को तेज़ करता है।"
+            ],
+            [
+              "In a soap micelle, the hydrocarbon tail is:",
+              "साबुन के मिसेल में हाइड्रोकार्बन पूँछ होती है:",
+              "Water loving|Water hating|Ionic|Charged",
+              "जलरागी|जलविरागी|आयनिक|आवेशित",
+              1,
+              "The tail attaches to oil and dirt.",
+              "पूँछ तेल व गंदगी से जुड़ती है।"
+            ]
+          ]
+        },
+        {
+          "id": "chem5",
+          "q": [
+            [
+              "In the modern periodic table, elements are arranged by:",
+              "आधुनिक आवर्त सारणी में तत्व किसके अनुसार रखे गए हैं:",
+              "Atomic mass|Atomic number|Density|Valency",
+              "परमाणु द्रव्यमान|परमाणु क्रमांक|घनत्व|संयोजकता",
+              1,
+              "Atomic number decides the position.",
+              "परमाणु क्रमांक स्थान तय करता है।"
+            ],
+            [
+              "The valency of group 17 elements is:",
+              "समूह 17 के तत्वों की संयोजकता है:",
+              "1|2|3|4",
+              "1|2|3|4",
+              0,
+              "They need one electron to complete the octet.",
+              "अष्टक पूरा करने के लिए उन्हें एक इलेक्ट्रॉन चाहिए।"
+            ],
+            [
+              "Which of these is a metalloid?",
+              "इनमें से कौन उपधातु है:",
+              "Silicon|Sodium|Sulphur|Chlorine",
+              "सिलिकॉन|सोडियम|सल्फर|क्लोरीन",
+              0,
+              "Silicon shows properties of both metals and non-metals.",
+              "सिलिकॉन धातु व अधातु दोनों के गुण दिखाता है।"
+            ],
+            [
+              "The horizontal rows of the periodic table are called:",
+              "आवर्त सारणी की क्षैतिज पंक्तियाँ कहलाती हैं:",
+              "Groups|Periods|Blocks|Families",
+              "समूह|आवर्त|खंड|कुल",
+              1,
+              "There are seven periods.",
+              "सात आवर्त होते हैं।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio",
+      "chapters": [
+        {
+          "id": "bio1",
+          "q": [
+            [
+              "In plants, waste products are removed through:",
+              "पौधों में अपशिष्ट किसके द्वारा निकाले जाते हैं:",
+              "Kidneys|Stomata and falling leaves|Roots only|Flowers",
+              "गुर्दे|रंध्र व गिरती पत्तियाँ|केवल जड़ें|फूल",
+              1,
+              "Plants store waste in leaves that fall off.",
+              "पौधे अपशिष्ट उन पत्तियों में जमा करते हैं जो गिर जाती हैं।"
+            ],
+            [
+              "The villi in the small intestine increase the:",
+              "छोटी आंत की विल्लियाँ किसे बढ़ाती हैं:",
+              "Length of the intestine|Surface area for absorption|Rate of breathing|Blood pressure",
+              "आंत की लंबाई|अवशोषण का पृष्ठ क्षेत्र|श्वसन दर|रक्तचाप",
+              1,
+              "More surface means more absorption.",
+              "अधिक सतह का अर्थ अधिक अवशोषण।"
+            ],
+            [
+              "Blood is pumped from the heart to the lungs through the:",
+              "हृदय से रक्त फेफड़ों तक किसके द्वारा जाता है:",
+              "Pulmonary vein|Pulmonary artery|Aorta|Vena cava",
+              "फुफ्फुसीय शिरा|फुफ्फुसीय धमनी|महाधमनी|वेना कावा",
+              1,
+              "The pulmonary artery carries deoxygenated blood to the lungs.",
+              "फुफ्फुसीय धमनी विऑक्सीजनित रक्त फेफड़ों तक ले जाती है।"
+            ],
+            [
+              "Chlorophyll in leaves:",
+              "पत्तियों में क्लोरोफिल:",
+              "Absorbs water|Traps light energy|Produces oxygen directly|Stores starch",
+              "जल सोखता है|प्रकाश ऊर्जा ग्रहण करता है|सीधे ऑक्सीजन बनाता है|स्टार्च जमा करता है",
+              1,
+              "It traps sunlight for photosynthesis.",
+              "यह प्रकाश संश्लेषण के लिए सूर्य प्रकाश पकड़ता है।"
+            ]
+          ]
+        },
+        {
+          "id": "bio2",
+          "q": [
+            [
+              "Growth hormone is secreted by the:",
+              "वृद्धि हार्मोन किसके द्वारा स्रावित होता है:",
+              "Thyroid|Pituitary|Pancreas|Adrenal",
+              "थायरॉइड|पिट्यूटरी|अग्न्याशय|एड्रिनल",
+              1,
+              "The pituitary controls body growth.",
+              "पिट्यूटरी शरीर की वृद्धि नियंत्रित करती है।"
+            ],
+            [
+              "Abscisic acid in plants causes:",
+              "पौधों में एब्सिसिक अम्ल किसे प्रेरित करता है:",
+              "Cell division|Closure of stomata|Fruit ripening|Root growth",
+              "कोशिका विभाजन|रंध्रों का बंद होना|फल पकना|जड़ वृद्धि",
+              1,
+              "It is a stress hormone that closes stomata.",
+              "यह तनाव हार्मोन है जो रंध्र बंद करता है।"
+            ],
+            [
+              "The number of pairs of spinal nerves in humans is:",
+              "मनुष्य में मेरु तंत्रिकाओं के जोड़ों की संख्या है:",
+              "12|24|31|33",
+              "12|24|31|33",
+              2,
+              "Humans have 31 pairs of spinal nerves.",
+              "मनुष्य में 31 जोड़ी मेरु तंत्रिकाएँ हैं।"
+            ],
+            [
+              "Thinking and memory are controlled by the:",
+              "सोच व स्मृति किसके द्वारा नियंत्रित होती हैं:",
+              "Cerebrum|Cerebellum|Medulla|Hypothalamus",
+              "प्रमस्तिष्क|अनुमस्तिष्क|मेडुला|अधश्चेतक",
+              0,
+              "The cerebrum is the seat of thought and memory.",
+              "प्रमस्तिष्क सोच व स्मृति का केंद्र है।"
+            ]
+          ]
+        },
+        {
+          "id": "bio3",
+          "q": [
+            [
+              "The fusion of male and female gametes forms a:",
+              "नर व मादा युग्मक के संलयन से बनता है:",
+              "Seed|Zygote|Bud|Spore",
+              "बीज|युग्मनज|मुकुल|बीजाणु",
+              1,
+              "The zygote is the first cell of the new individual.",
+              "युग्मनज नए जीव की पहली कोशिका है।"
+            ],
+            [
+              "In humans, the embryo develops inside the:",
+              "मनुष्य में भ्रूण कहाँ विकसित होता है:",
+              "Ovary|Fallopian tube|Uterus|Vagina",
+              "अंडाशय|फैलोपियन नली|गर्भाशय|योनि",
+              2,
+              "The uterus provides space and nutrition.",
+              "गर्भाशय स्थान व पोषण देता है।"
+            ],
+            [
+              "Which of the following is a contraceptive method?",
+              "निम्न में से कौन गर्भनिरोधक उपाय है:",
+              "Vaccination|Condom|Antibiotic|Insulin",
+              "टीकाकरण|कंडोम|एंटीबायोटिक|इंसुलिन",
+              1,
+              "A condom is a barrier method.",
+              "कंडोम अवरोध विधि है।"
+            ],
+            [
+              "Asexual reproduction produces offspring that are:",
+              "अलैंगिक जनन से बनी संतान होती है:",
+              "Genetically identical|Always different|Always weaker|Always male",
+              "आनुवंशिक रूप से समान|सदैव भिन्न|सदैव कमजोर|सदैव नर",
+              0,
+              "Only one parent is involved, so no variation.",
+              "केवल एक जनक होता है, इसलिए विभिन्नता नहीं।"
+            ]
+          ]
+        },
+        {
+          "id": "bio4",
+          "q": [
+            [
+              "The separation of alleles during gamete formation is called:",
+              "युग्मक निर्माण में युग्मविकल्पियों का अलग होना कहलाता है:",
+              "Segregation|Dominance|Mutation|Speciation",
+              "पृथक्करण|प्रभाविता|उत्परिवर्तन|प्रजातीयन",
+              0,
+              "Mendel's law of segregation explains this.",
+              "मेंडल का पृथक्करण नियम इसे समझाता है।"
+            ],
+            [
+              "A human male has the sex chromosomes:",
+              "मनुष्य नर में लिंग गुणसूत्र होते हैं:",
+              "XX|XY|YY|XO",
+              "XX|XY|YY|XO",
+              1,
+              "Y chromosome makes the child male.",
+              "Y गुणसूत्र संतान को नर बनाता है।"
+            ],
+            [
+              "The main evidence for evolution comes from:",
+              "जैव विकास का मुख्य प्रमाण मिलता है:",
+              "Blood groups|Fossils|Hormones|Vitamins",
+              "रक्त समूह|जीवाश्म|हार्मोन|विटामिन",
+              1,
+              "Fossils show life forms of the past.",
+              "जीवाश्म अतीत के जीवन-रूप दिखाते हैं।"
+            ],
+            [
+              "In Mendel's pea plants, the dominant trait for height is:",
+              "मेंडल के मटर में लंबाई का प्रभावी लक्षण है:",
+              "Short|Tall|Medium|Variable",
+              "बौना|लंबा|मध्यम|परिवर्तनशील",
+              1,
+              "Tall (T) is dominant over short (t).",
+              "लंबा (T), बौने (t) पर प्रभावी है।"
+            ]
+          ]
+        },
+        {
+          "id": "bio5",
+          "q": [
+            [
+              "A food web is made of:",
+              "खाद्य जाल बनता है:",
+              "One food chain|Many interconnected food chains|Only producers|Only consumers",
+              "एक खाद्य शृंखला से|अनेक जुड़ी खाद्य शृंखलाओं से|केवल उत्पादकों से|केवल उपभोक्ताओं से",
+              1,
+              "It shows the real feeding relations in nature.",
+              "यह प्रकृति के वास्तविक भोजन संबंध दर्शाता है।"
+            ],
+            [
+              "Ozone is formed in the:",
+              "ओजोन किस मंडल में बनती है:",
+              "Troposphere|Stratosphere|Mesosphere|Ionosphere",
+              "क्षोभमंडल|समतापमंडल|मध्यमंडल|आयनमंडल",
+              1,
+              "UV rays act on oxygen there.",
+              "वहाँ पराबैंगनी किरणें ऑक्सीजन पर क्रिया करती हैं।"
+            ],
+            [
+              "Which of these is biodegradable?",
+              "इनमें से कौन जैव निम्नीकरणीय है:",
+              "Polythene|Cotton cloth|Glass|Aluminium foil",
+              "पॉलिथीन|सूती कपड़ा|काँच|एल्युमिनियम फॉयल",
+              1,
+              "Microbes can break down cotton.",
+              "सूक्ष्मजीव कपास को विघटित कर सकते हैं।"
+            ],
+            [
+              "The ten percent law of energy flow was given by:",
+              "ऊर्जा प्रवाह का दस प्रतिशत नियम किसने दिया:",
+              "Darwin|Lindeman|Mendel|Pasteur",
+              "डार्विन|लिंडेमैन|मेंडल|पाश्चर",
+              1,
+              "Lindeman explained energy loss between trophic levels.",
+              "लिंडेमैन ने पोषी स्तरों के बीच ऊर्जा हानि समझाई।"
+            ]
+          ]
+        },
+        {
+          "id": "bio6",
+          "q": [
+            [
+              "The Chipko movement started in:",
+              "चिपको आंदोलन कब शुरू हुआ:",
+              "1952|1973|1984|1991",
+              "1952|1973|1984|1991",
+              1,
+              "Villagers hugged trees in Garhwal in 1973.",
+              "1973 में गढ़वाल के ग्रामीणों ने पेड़ों से लिपटकर विरोध किया।"
+            ],
+            [
+              "Large dams cause:",
+              "बड़े बाँध किस कारण समस्या पैदा करते हैं:",
+              "More forests|Displacement of people|Less electricity|More rainfall",
+              "अधिक वन|लोगों का विस्थापन|कम बिजली|अधिक वर्षा",
+              1,
+              "Villages get submerged.",
+              "गाँव डूब जाते हैं।"
+            ],
+            [
+              "Forests help mainly in preventing:",
+              "वन मुख्यतः किसे रोकते हैं:",
+              "Rainfall|Soil erosion|Sunlight|Air",
+              "वर्षा|मृदा अपरदन|सूर्य प्रकाश|वायु",
+              1,
+              "Roots hold the soil.",
+              "जड़ें मृदा को पकड़ती हैं।"
+            ],
+            [
+              "Coal and petroleum are called:",
+              "कोयला व पेट्रोलियम कहलाते हैं:",
+              "Renewable resources|Fossil fuels|Minerals|Biofuels",
+              "नवीकरणीय संसाधन|जीवाश्म ईंधन|खनिज|जैव ईंधन",
+              1,
+              "They formed from dead organisms over millions of years.",
+              "ये करोड़ों वर्षों में मृत जीवों से बने।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "chapters": [
+        {
+          "id": "m1",
+          "q": [
+            [
+              "The HCF of 15 and 25 is:",
+              "15 और 25 का म.स. है:",
+              "3|5|10|15",
+              "3|5|10|15",
+              1,
+              "15 = 3x5 and 25 = 5x5, so HCF = 5.",
+              "15 = 3×5 और 25 = 5×5, अतः म.स. = 5।"
+            ],
+            [
+              "The LCM of 4 and 6 is:",
+              "4 और 6 का ल.स. है:",
+              "10|12|24|2",
+              "10|12|24|2",
+              1,
+              "LCM = 2^2 x 3 = 12.",
+              "ल.स. = 2^2 × 3 = 12।"
+            ],
+            [
+              "The decimal expansion of 1/8 is:",
+              "1/8 का दशमलव प्रसार है:",
+              "Terminating|Non-terminating repeating|Non-terminating non-repeating|Irrational",
+              "सांत|असांत आवर्ती|असांत अनावर्ती|अपरिमेय",
+              0,
+              "8 = 2^3, so it terminates (0.125).",
+              "8 = 2^3, इसलिए सांत (0.125)।"
+            ],
+            [
+              "The product of the HCF and LCM of 15 and 25 is:",
+              "15 और 25 के म.स. व ल.स. का गुणनफल है:",
+              "150|375|300|225",
+              "150|375|300|225",
+              1,
+              "HCF x LCM = 15 x 25 = 375.",
+              "म.स. × ल.स. = 15 × 25 = 375।"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "q": [
+            [
+              "The zeroes of x^2 - 7x + 12 are:",
+              "x^2 - 7x + 12 के शून्यक हैं:",
+              "3 and 4|-3 and -4|2 and 6|1 and 12",
+              "3 और 4|-3 और -4|2 और 6|1 और 12",
+              0,
+              "(x-3)(x-4) = 0 gives 3 and 4.",
+              "(x-3)(x-4) = 0 से 3 और 4।"
+            ],
+            [
+              "The degree of a non-zero constant polynomial is:",
+              "अशून्य अचर बहुपद की घात है:",
+              "0|1|2|Undefined",
+              "0|1|2|अपरिभाषित",
+              0,
+              "A constant is written as k.x^0, so degree 0.",
+              "अचर को k.x^0 लिखते हैं, इसलिए घात 0।"
+            ],
+            [
+              "The sum of the zeroes of x^2 - 6x + 8 is:",
+              "x^2 - 6x + 8 के शून्यकों का योग है:",
+              "6|-6|8|-8",
+              "6|-6|8|-8",
+              0,
+              "Sum = -b/a = 6.",
+              "योग = -b/a = 6।"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "q": [
+            [
+              "The solution of x + y = 7 and x - y = 3 is:",
+              "x + y = 7 और x - y = 3 का हल है:",
+              "x = 5, y = 2|x = 2, y = 5|x = 4, y = 3|x = 3, y = 4",
+              "x = 5, y = 2|x = 2, y = 5|x = 4, y = 3|x = 3, y = 4",
+              0,
+              "Adding gives 2x = 10, so x = 5 and y = 2.",
+              "जोड़ने पर 2x = 10, अतः x = 5 और y = 2।"
+            ],
+            [
+              "If a1/a2 = b1/b2 = c1/c2, the lines are:",
+              "यदि a1/a2 = b1/b2 = c1/c2 तो रेखाएँ हैं:",
+              "Parallel|Coincident|Intersecting|Perpendicular",
+              "समांतर|संपाती|प्रतिच्छेदी|लंबवत",
+              1,
+              "Coincident lines give infinitely many solutions.",
+              "संपाती रेखाएँ अपरिमित हल देती हैं।"
+            ],
+            [
+              "A pair of linear equations with parallel lines has:",
+              "समांतर रेखाओं वाले युग्म का होता है:",
+              "Unique solution|No solution|Two solutions|Infinite solutions",
+              "अद्वितीय हल|कोई हल नहीं|दो हल|अपरिमित हल",
+              1,
+              "Parallel lines never meet.",
+              "समांतर रेखाएँ कभी नहीं मिलतीं।"
+            ]
+          ]
+        },
+        {
+          "id": "m4",
+          "q": [
+            [
+              "The roots of x^2 - 16 = 0 are:",
+              "x^2 - 16 = 0 के मूल हैं:",
+              "4 only|4 and -4|8|2",
+              "केवल 4|4 और -4|8|2",
+              1,
+              "x^2 = 16 gives x = ±4.",
+              "x^2 = 16 से x = ±4।"
+            ],
+            [
+              "The discriminant of x^2 + 6x + 9 = 0 is:",
+              "x^2 + 6x + 9 = 0 का विविक्तकर है:",
+              "0|36|12|-12",
+              "0|36|12|-12",
+              0,
+              "D = 36 - 36 = 0, so roots are equal.",
+              "D = 36 - 36 = 0, अतः मूल समान हैं।"
+            ],
+            [
+              "The product of the roots of 2x^2 + 7x + 3 = 0 is:",
+              "2x^2 + 7x + 3 = 0 के मूलों का गुणनफल है:",
+              "3/2|-3/2|7/2|2/3",
+              "3/2|-3/2|7/2|2/3",
+              0,
+              "Product = c/a = 3/2.",
+              "गुणनफल = c/a = 3/2।"
+            ]
+          ]
+        },
+        {
+          "id": "m5",
+          "q": [
+            [
+              "The 12th term of the AP 7, 10, 13, ... is:",
+              "समांतर श्रेढ़ी 7, 10, 13, ... का 12वाँ पद है:",
+              "40|37|43|34",
+              "40|37|43|34",
+              0,
+              "a12 = 7 + 11x3 = 40.",
+              "a12 = 7 + 11×3 = 40।"
+            ],
+            [
+              "The sum of the first 15 natural numbers is:",
+              "प्रथम 15 प्राकृत संख्याओं का योग है:",
+              "105|120|150|115",
+              "105|120|150|115",
+              1,
+              "n(n+1)/2 = 15x16/2 = 120.",
+              "n(n+1)/2 = 15×16/2 = 120।"
+            ],
+            [
+              "The common difference of the AP 5, 8, 11, ... is:",
+              "श्रेढ़ी 5, 8, 11, ... का सार्व अंतर है:",
+              "2|3|5|8",
+              "2|3|5|8",
+              1,
+              "d = 8 - 5 = 3.",
+              "d = 8 - 5 = 3।"
+            ]
+          ]
+        },
+        {
+          "id": "m6",
+          "q": [
+            [
+              "The areas of two similar triangles are in the ratio 9:16. The ratio of their corresponding sides is:",
+              "दो समरूप त्रिभुजों के क्षेत्रफल 9:16 में हैं। संगत भुजाओं का अनुपात है:",
+              "9:16|3:4|4:3|81:256",
+              "9:16|3:4|4:3|81:256",
+              1,
+              "Side ratio = sqrt(9/16) = 3/4.",
+              "भुजा अनुपात = sqrt(9/16) = 3/4।"
+            ],
+            [
+              "In a right triangle with legs 8 cm and 15 cm, the hypotenuse is:",
+              "8 सेमी और 15 सेमी भुजाओं वाले समकोण त्रिभुज का कर्ण है:",
+              "17 cm|23 cm|16 cm|20 cm",
+              "17 सेमी|23 सेमी|16 सेमी|20 सेमी",
+              0,
+              "sqrt(64 + 225) = 17 cm.",
+              "sqrt(64 + 225) = 17 सेमी।"
+            ]
+          ]
+        },
+        {
+          "id": "m7",
+          "q": [
+            [
+              "The distance of the point (5, 12) from the origin is:",
+              "बिंदु (5, 12) की मूल बिंदु से दूरी है:",
+              "13|17|12|7",
+              "13|17|12|7",
+              0,
+              "sqrt(25 + 144) = 13.",
+              "sqrt(25 + 144) = 13।"
+            ],
+            [
+              "The midpoint of (2, 4) and (6, 8) is:",
+              "(2, 4) और (6, 8) का मध्य बिंदु है:",
+              "(4, 6)|(8, 12)|(3, 5)|(2, 4)",
+              "(4, 6)|(8, 12)|(3, 5)|(2, 4)",
+              0,
+              "((2+6)/2, (4+8)/2) = (4, 6).",
+              "((2+6)/2, (4+8)/2) = (4, 6)।"
+            ],
+            [
+              "A point on the y-axis has:",
+              "y-अक्ष पर स्थित बिंदु का होता है:",
+              "x = 0|y = 0|x = y|x = 1",
+              "x = 0|y = 0|x = y|x = 1",
+              0,
+              "On the y-axis the horizontal distance is zero.",
+              "y-अक्ष पर क्षैतिज दूरी शून्य होती है।"
+            ]
+          ]
+        },
+        {
+          "id": "m8",
+          "q": [
+            [
+              "The value of tan 30 degree is:",
+              "tan 30 डिग्री का मान है:",
+              "1/sqrt3|sqrt3|1|0",
+              "1/sqrt3|sqrt3|1|0",
+              0,
+              "tan 30 = sin30/cos30 = (1/2)/(sqrt3/2) = 1/sqrt3.",
+              "tan 30 = (1/2)/(sqrt3/2) = 1/sqrt3।"
+            ],
+            [
+              "The value of sin 60 degree is:",
+              "sin 60 डिग्री का मान है:",
+              "1/2|sqrt3/2|1/sqrt2|1",
+              "1/2|sqrt3/2|1/sqrt2|1",
+              1,
+              "Standard value of sin 60.",
+              "sin 60 का मानक मान।"
+            ],
+            [
+              "If sin A = 1/2, then A is:",
+              "यदि sin A = 1/2 तो A है:",
+              "0 degree|30 degree|45 degree|60 degree",
+              "0 डिग्री|30 डिग्री|45 डिग्री|60 डिग्री",
+              1,
+              "sin 30 = 1/2.",
+              "sin 30 = 1/2।"
+            ]
+          ]
+        },
+        {
+          "id": "m9",
+          "q": [
+            [
+              "The length of the tangent from a point 13 cm from the centre of a circle of radius 5 cm is:",
+              "5 सेमी त्रिज्या वाले वृत्त के केंद्र से 13 सेमी दूर बिंदु से स्पर्श रेखा की लंबाई है:",
+              "12 cm|8 cm|18 cm|10 cm",
+              "12 सेमी|8 सेमी|18 सेमी|10 सेमी",
+              0,
+              "sqrt(169 - 25) = 12 cm.",
+              "sqrt(169 - 25) = 12 सेमी।"
+            ],
+            [
+              "The angle between a tangent and the radius at the point of contact is:",
+              "स्पर्श बिंदु पर स्पर्श रेखा और त्रिज्या के बीच कोण है:",
+              "45 degrees|60 degrees|90 degrees|180 degrees",
+              "45 डिग्री|60 डिग्री|90 डिग्री|180 डिग्री",
+              2,
+              "The tangent is perpendicular to the radius.",
+              "स्पर्श रेखा त्रिज्या के लंबवत होती है।"
+            ]
+          ]
+        },
+        {
+          "id": "m10",
+          "q": [
+            [
+              "To divide a line segment in the ratio 3:4, the number of equal parts marked on the ray is:",
+              "रेखाखंड को 3:4 में बाँटने के लिए किरण पर कितने समान भाग अंकित करते हैं:",
+              "3|4|7|12",
+              "3|4|7|12",
+              2,
+              "Number of parts is m + n = 7.",
+              "भागों की संख्या m + n = 7।"
+            ]
+          ]
+        },
+        {
+          "id": "m11",
+          "q": [
+            [
+              "The area of a circle of radius 14 cm is:",
+              "14 सेमी त्रिज्या वाले वृत्त का क्षेत्रफल है:",
+              "616 sq cm|154 sq cm|88 sq cm|308 sq cm",
+              "616 वर्ग सेमी|154 वर्ग सेमी|88 वर्ग सेमी|308 वर्ग सेमी",
+              0,
+              "(22/7) x 196 = 616 sq cm.",
+              "(22/7) × 196 = 616 वर्ग सेमी।"
+            ],
+            [
+              "The circumference of a circle of radius 7 cm is:",
+              "7 सेमी त्रिज्या वाले वृत्त की परिधि है:",
+              "44 cm|22 cm|154 cm|88 cm",
+              "44 सेमी|22 सेमी|154 सेमी|88 सेमी",
+              0,
+              "2 x (22/7) x 7 = 44 cm.",
+              "2 × (22/7) × 7 = 44 सेमी।"
+            ]
+          ]
+        },
+        {
+          "id": "m12",
+          "q": [
+            [
+              "The volume of a sphere of radius 3 cm is:",
+              "3 सेमी त्रिज्या वाले गोले का आयतन है:",
+              "36 pi cubic cm|18 pi cubic cm|12 pi cubic cm|9 pi cubic cm",
+              "36 pi घन सेमी|18 pi घन सेमी|12 pi घन सेमी|9 pi घन सेमी",
+              0,
+              "(4/3) pi x 27 = 36 pi.",
+              "(4/3) pi × 27 = 36 pi।"
+            ],
+            [
+              "The total surface area of a cube of side 5 cm is:",
+              "5 सेमी भुजा वाले घन का कुल पृष्ठ है:",
+              "150 sq cm|125 sq cm|100 sq cm|25 sq cm",
+              "150 वर्ग सेमी|125 वर्ग सेमी|100 वर्ग सेमी|25 वर्ग सेमी",
+              0,
+              "6a^2 = 6 x 25 = 150.",
+              "6a^2 = 6 × 25 = 150।"
+            ]
+          ]
+        },
+        {
+          "id": "m13",
+          "q": [
+            [
+              "The median of 4, 6, 8, 10, 12 is:",
+              "4, 6, 8, 10, 12 की माध्यिका है:",
+              "6|8|10|7",
+              "6|8|10|7",
+              1,
+              "The middle value is 8.",
+              "मध्य मान 8 है।"
+            ],
+            [
+              "The mode of 2, 2, 3, 4, 5 is:",
+              "2, 2, 3, 4, 5 का बहुलक है:",
+              "2|3|4|5",
+              "2|3|4|5",
+              0,
+              "2 occurs most often.",
+              "2 सबसे अधिक बार आता है।"
+            ]
+          ]
+        },
+        {
+          "id": "m14",
+          "q": [
+            [
+              "One card is drawn from 52 cards. The probability of getting a face card is:",
+              "52 पत्तों में से एक निकाला जाता है। फेस कार्ड आने की प्रायिकता है:",
+              "1/13|3/13|1/4|1/2",
+              "1/13|3/13|1/4|1/2",
+              1,
+              "There are 12 face cards, so 12/52 = 3/13.",
+              "12 फेस कार्ड हैं, अतः 12/52 = 3/13।"
+            ],
+            [
+              "A die is thrown once. The probability of getting a number less than 7 is:",
+              "एक पासा उछाला जाता है। 7 से कम संख्या आने की प्रायिकता है:",
+              "0|1|5/6|1/6",
+              "0|1|5/6|1/6",
+              1,
+              "All six outcomes are less than 7, so it is a sure event.",
+              "सभी छह परिणाम 7 से कम हैं, अतः यह निश्चित घटना है।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sst",
+      "chapters": [
+        {
+          "id": "s1",
+          "q": [
+            [
+              "The Non-Cooperation Movement began in:",
+              "असहयोग आंदोलन कब शुरू हुआ:",
+              "1919|1920|1922|1930",
+              "1919|1920|1922|1930",
+              1,
+              "Gandhi launched it in 1920."
+            ],
+            [
+              "Mahatma Gandhi returned to India from South Africa in:",
+              "गांधीजी दक्षिण अफ्रीका से भारत कब लौटे:",
+              "1910|1915|1919|1920",
+              "1910|1915|1919|1920",
+              1,
+              "He returned in January 1915."
+            ],
+            [
+              "The salt law was broken at Dandi in:",
+              "दांडी में नमक कानून कब तोड़ा गया:",
+              "1919|1922|1930|1942",
+              "1919|1922|1930|1942",
+              2,
+              "Gandhi made salt at Dandi in 1930."
+            ]
+          ]
+        },
+        {
+          "id": "s2",
+          "q": [
+            [
+              "Napoleon was finally defeated in:",
+              "नेपोलियन अंतिम रूप से कब पराजित हुआ:",
+              "1804|1815|1830|1848",
+              "1804|1815|1830|1848",
+              1,
+              "He was defeated at Waterloo in 1815."
+            ],
+            [
+              "The chief minister of Sardinia who helped unify Italy was:",
+              "इटली के एकीकरण में सहायक सार्डिनिया के मुख्यमंत्री थे:",
+              "Cavour|Metternich|Bismarck|Garibaldi",
+              "कावूर|मेटरनिख|बिस्मार्क|गैरीबाल्डी",
+              0,
+              "Cavour was the diplomatic brain behind Italian unity."
+            ],
+            [
+              "Greece became independent from Ottoman rule in:",
+              "ग्रीस ओटोमन शासन से कब स्वतंत्र हुआ:",
+              "1821|1832|1848|1861",
+              "1821|1832|1848|1861",
+              1,
+              "The Treaty of Constantinople recognised it in 1832."
+            ]
+          ]
+        },
+        {
+          "id": "s3",
+          "q": [
+            [
+              "Black soil in India was formed from:",
+              "भारत की काली मृदा किससे बनी है:",
+              "Alluvial deposits|Lava of the Deccan trap|Desert sand|Glacial deposits",
+              "जलोढ़ निक्षेप|दक्कन ट्रैप का लावा|मरुस्थलीय बालू|हिमानी निक्षेप",
+              1,
+              "Weathering of lava gave the black soil."
+            ],
+            [
+              "Laterite soil is rich in:",
+              "लैटेराइट मृदा किसमें समृद्ध है:",
+              "Nitrogen|Iron oxide|Potash|Phosphorus",
+              "नाइट्रोजन|आयरन ऑक्साइड|पोटाश|फॉस्फोरस",
+              1,
+              "Leaching leaves iron oxide behind."
+            ],
+            [
+              "Contour ploughing is a method of:",
+              "समोच्च जुताई किसकी विधि है:",
+              "Irrigation|Soil conservation|Crop rotation|Harvesting",
+              "सिंचाई|मृदा संरक्षण|फसल चक्र|कटाई",
+              1,
+              "It slows down water flow on slopes."
+            ]
+          ]
+        },
+        {
+          "id": "s4",
+          "q": [
+            [
+              "Rice requires rainfall of more than:",
+              "चावल के लिए वर्षा आवश्यक है अधिकतर:",
+              "25 cm|50 cm|100 cm|200 cm",
+              "25 सेमी|50 सेमी|100 सेमी|200 सेमी",
+              2,
+              "Rice needs about 100 cm or more."
+            ],
+            [
+              "Wheat is a:",
+              "गेहूँ किस प्रकार की फसल है:",
+              "Kharif crop|Rabi crop|Zaid crop|Plantation crop",
+              "खरीफ फसल|रबी फसल|जायद फसल|बागान फसल",
+              1,
+              "It is sown in winter."
+            ],
+            [
+              "Tea is grown on:",
+              "चाय कहाँ उगाई जाती है:",
+              "Flat plains|Hill slopes|Deserts|Swamps",
+              "समतल मैदान|पहाड़ी ढलान|मरुस्थल|दलदल",
+              1,
+              "Slopes help water drain away."
+            ]
+          ]
+        },
+        {
+          "id": "s5",
+          "q": [
+            [
+              "In 1956 Sri Lanka made the official language:",
+              "1956 में श्रीलंका ने राजभाषा बनाई:",
+              "Tamil|Sinhala|English|Hindi",
+              "तमिल|सिंहली|अंग्रेज़ी|हिंदी",
+              1,
+              "This alienated the Tamil speaking people."
+            ],
+            [
+              "The concurrent list contains subjects such as:",
+              "समवर्ती सूची में कौन-से विषय हैं:",
+              "Defence and currency|Education and forests|Police and trade|Foreign affairs",
+              "रक्षा व मुद्रा|शिक्षा व वन|पुलिस व व्यापार|विदेश मामले",
+              1,
+              "Both centre and states can legislate on them."
+            ],
+            [
+              "India has how many tiers of government?",
+              "भारत में सरकार के कितने स्तर हैं:",
+              "Two|Three|Four|Five",
+              "दो|तीन|चार|पाँच",
+              1,
+              "Union, state and local."
+            ]
+          ]
+        },
+        {
+          "id": "s6",
+          "q": [
+            [
+              "The Human Development Index is published by:",
+              "मानव विकास सूचकांक कौन प्रकाशित करता है:",
+              "World Bank|UNDP|IMF|WTO",
+              "विश्व बैंक|यूएनडीपी|आईएमएफ|डब्ल्यूटीओ",
+              1,
+              "It uses income, health and education."
+            ],
+            [
+              "Credit taken from a bank is usually:",
+              "बैंक से लिया ऋण सामान्यतः होता है:",
+              "Costlier than a moneylender|Cheaper than a moneylender|Interest free|Without documents",
+              "साहूकार से महँगा|साहूकार से सस्ता|ब्याज मुक्त|बिना दस्तावेज",
+              1,
+              "Formal credit charges lower interest."
+            ],
+            [
+              "A Self Help Group usually has:",
+              "स्वयं सहायता समूह में सामान्यतः होती हैं:",
+              "2 to 3 members|15 to 20 members|100 members|No members",
+              "2 से 3 सदस्य|15 से 20 सदस्य|100 सदस्य|कोई सदस्य नहीं",
+              1,
+              "Small groups of poor women save together."
+            ]
+          ]
+        },
+        {
+          "id": "s7",
+          "q": [
+            [
+              "GATT was established in:",
+              "GATT की स्थापना कब हुई:",
+              "1944|1948|1995|2001",
+              "1944|1948|1995|2001",
+              1,
+              "It aimed to liberalise world trade."
+            ],
+            [
+              "The Great Depression began in the year:",
+              "महामंदी किस वर्ष शुरू हुई:",
+              "1919|1929|1939|1945",
+              "1919|1929|1939|1945",
+              1,
+              "It started with the crash of the US stock market."
+            ],
+            [
+              "Rinderpest was a disease of:",
+              "रिंडरपेस्ट किसका रोग था:",
+              "Cattle|Wheat|Humans|Cotton",
+              "पशु|गेहूँ|मनुष्य|कपास",
+              0,
+              "It destroyed African cattle in the 1890s."
+            ]
+          ]
+        },
+        {
+          "id": "s8",
+          "q": [
+            [
+              "Printing in India was started by:",
+              "भारत में छपाई किसने शुरू की:",
+              "The British|Portuguese missionaries|Mughals|Marathas",
+              "अंग्रेज़|पुर्तगाली पादरी|मुगल|मराठा",
+              1,
+              "They printed books in Goa."
+            ],
+            [
+              "The first book printed by Gutenberg was:",
+              "गुटेनबर्ग ने पहली पुस्तक छापी:",
+              "A dictionary|The Bible|An almanac|A novel",
+              "शब्दकोश|बाइबिल|पंचांग|उपन्यास",
+              1,
+              "About 180 copies were printed."
+            ],
+            [
+              "Print culture helped spread:",
+              "मुद्रण संस्कृति ने किसे फैलाया:",
+              "Only poetry|New ideas and knowledge|Only religion|Only trade",
+              "केवल कविता|नए विचार व ज्ञान|केवल धर्म|केवल व्यापार",
+              1,
+              "Cheap print reached a wide public."
+            ]
+          ]
+        },
+        {
+          "id": "s9",
+          "q": [
+            [
+              "The Bhakra Nangal project is built on the river:",
+              "भाखड़ा नांगल परियोजना किस नदी पर है:",
+              "Sutlej|Ganga|Narmada|Krishna",
+              "सतलुज|गंगा|नर्मदा|कृष्णा",
+              0,
+              "It is a multipurpose project in Punjab and Himachal."
+            ],
+            [
+              "Rainwater harvesting helps mainly in:",
+              "वर्षा जल संचयन मुख्यतः किसमें सहायक है:",
+              "Increasing rainfall|Recharging groundwater|Reducing soil fertility|Increasing floods",
+              "वर्षा बढ़ाने में|भूजल रिचार्ज में|मृदा उर्वरता घटाने में|बाढ़ बढ़ाने में",
+              1,
+              "Water goes into the ground instead of running off."
+            ],
+            [
+              "Multipurpose projects provide:",
+              "बहुउद्देशीय परियोजनाएँ देती हैं:",
+              "Only fish|Irrigation, power and flood control|Only drinking water|Only navigation",
+              "केवल मछली|सिंचाई, बिजली व बाढ़ नियंत्रण|केवल पेयजल|केवल नौवहन",
+              1,
+              "They serve several purposes together."
+            ]
+          ]
+        },
+        {
+          "id": "s10",
+          "q": [
+            [
+              "Most of India's iron ore is mined in:",
+              "भारत का अधिकांश लोह अयस्क कहाँ निकलता है:",
+              "Odisha and Jharkhand|Punjab|Kerala|Gujarat",
+              "ओडिशा व झारखंड|पंजाब|केरल|गुजरात",
+              0,
+              "These states have the richest reserves."
+            ],
+            [
+              "Coal is a:",
+              "कोयला है एक:",
+              "Renewable resource|Non-renewable resource|Secondary resource|Man made resource",
+              "नवीकरणीय संसाधन|अनवीकरणीय संसाधन|द्वितीयक संसाधन|मानव निर्मित संसाधन",
+              1,
+              "It takes millions of years to form."
+            ],
+            [
+              "Mica is used in the electrical industry because it is a good:",
+              "अभ्रक विद्युत उद्योग में प्रयोग होता है क्योंकि वह अच्छा है:",
+              "Conductor|Insulator|Fuel|Lubricant",
+              "चालक|विद्युतरोधक|ईंधन|स्नेहक",
+              1,
+              "It does not conduct electricity."
+            ]
+          ]
+        },
+        {
+          "id": "s11",
+          "q": [
+            [
+              "Aluminium smelting requires:",
+              "एल्युमिनियम गलाने के लिए आवश्यक है:",
+              "Only coal|Bauxite and a lot of electricity|Only water|Only iron ore",
+              "केवल कोयला|बॉक्साइट व अत्यधिक बिजली|केवल जल|केवल लोह अयस्क",
+              1,
+              "It is an electricity intensive industry."
+            ],
+            [
+              "The sugar industry is an example of:",
+              "चीनी उद्योग किसका उदाहरण है:",
+              "Mineral based industry|Agro based industry|Marine based industry|Chemical industry",
+              "खनिज आधारित उद्योग|कृषि आधारित उद्योग|समुद्री उद्योग|रासायनिक उद्योग",
+              1,
+              "It uses sugarcane."
+            ],
+            [
+              "The first cotton textile mill in India was set up at:",
+              "भारत की पहली सूती मिल कहाँ लगी:",
+              "Ahmedabad|Mumbai|Kanpur|Surat",
+              "अहमदाबाद|मुंबई|कानपुर|सूरत",
+              1,
+              "It was set up in Mumbai in 1854."
+            ]
+          ]
+        },
+        {
+          "id": "s12",
+          "q": [
+            [
+              "A party is recognised as a national party if it gets at least 6 percent votes in:",
+              "राष्ट्रीय दल के लिए कम से कम 6 प्रतिशत वोट चाहिए:",
+              "One state|Two states|Four states|All states",
+              "एक राज्य|दो राज्य|चार राज्य|सभी राज्य",
+              2,
+              "This is the Election Commission's rule."
+            ],
+            [
+              "India follows a:",
+              "भारत में है:",
+              "One party system|Two party system|Multi party system|No party system",
+              "एक दलीय व्यवस्था|द्विदलीय व्यवस्था|बहुदलीय व्यवस्था|कोई दल व्यवस्था नहीं",
+              2,
+              "Many parties contest elections."
+            ],
+            [
+              "Changing parties after winning an election is called:",
+              "चुनाव जीतने के बाद दल बदलना कहलाता है:",
+              "Defection|Coalition|Campaign|Nomination",
+              "दलबदल|गठबंधन|प्रचार|नामांकन",
+              0,
+              "The anti defection law discourages it."
+            ]
+          ]
+        },
+        {
+          "id": "s13",
+          "q": [
+            [
+              "Agriculture belongs to the:",
+              "कृषि किस क्षेत्रक में है:",
+              "Primary sector|Secondary sector|Tertiary sector|Public sector",
+              "प्राथमिक क्षेत्रक|द्वितीयक क्षेत्रक|तृतीयक क्षेत्रक|सार्वजनिक क्षेत्रक",
+              0,
+              "It uses natural resources directly."
+            ],
+            [
+              "MGNREGA guarantees employment for:",
+              "मनरेगा कितने दिन का रोजगार देता है:",
+              "50 days|100 days|150 days|200 days",
+              "50 दिन|100 दिन|150 दिन|200 दिन",
+              1,
+              "It was passed in 2005."
+            ],
+            [
+              "More people working on a farm than needed is called:",
+              "खेत पर जरूरत से अधिक लोगों का काम करना कहलाता है:",
+              "Open unemployment|Disguised unemployment|Seasonal unemployment|Educated unemployment",
+              "खुली बेरोजगारी|छिपी बेरोजगारी|मौसमी बेरोजगारी|शिक्षित बेरोजगारी",
+              1,
+              "Extra workers add little to output."
+            ]
+          ]
+        },
+        {
+          "id": "s14",
+          "q": [
+            [
+              "The WTO was founded in:",
+              "डब्ल्यूटीओ की स्थापना कब हुई:",
+              "1948|1991|1995|2001",
+              "1948|1991|1995|2001",
+              2,
+              "It replaced GATT."
+            ],
+            [
+              "India liberalised its economy in:",
+              "भारत ने अर्थव्यवस्था कब उदार बनाई:",
+              "1971|1981|1991|2001",
+              "1971|1981|1991|2001",
+              2,
+              "New economic policy of 1991."
+            ],
+            [
+              "A tax on imported goods is called a:",
+              "आयातित वस्तुओं पर कर कहलाता है:",
+              "Subsidy|Tariff|Bonus|Dividend",
+              "सब्सिडी|टैरिफ|बोनस|लाभांश",
+              1,
+              "Tariffs make imports costlier."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hindi",
+      "chapters": [
+        {
+          "id": "h2",
+          "q": [
+            [
+              "सूर्य + उदय = सूर्योदय में कौन-सी संधि है?",
+              "सूर्य + उदय = सूर्योदय में कौन-सी संधि है?",
+              "दीर्घ|गुण|वृद्धि|यण",
+              "दीर्घ|गुण|वृद्धि|यण",
+              1,
+              "अ + उ = ओ होने से गुण संधि।"
+            ],
+            [
+              "देव + इंद्र = देवेंद्र में संधि है:",
+              "देव + इंद्र = देवेंद्र में संधि है:",
+              "गुण|वृद्धि|दीर्घ|विसर्ग",
+              "गुण|वृद्धि|दीर्घ|विसर्ग",
+              0,
+              "अ + इ = ए, अतः गुण संधि।"
+            ],
+            [
+              "'राजपुत्र' में कौन-सा समास है?",
+              "'राजपुत्र' में कौन-सा समास है?",
+              "तत्पुरुष|द्वंद्व|बहुव्रीहि|द्विगु",
+              "तत्पुरुष|द्वंद्व|बहुव्रीहि|द्विगु",
+              0,
+              "राजा का पुत्र — संबंध तत्पुरुष।"
+            ],
+            [
+              "'चौराहा' में समास है:",
+              "'चौराहा' में समास है:",
+              "द्विगु|तत्पुरुष|अव्ययीभाव|कर्मधारय",
+              "द्विगु|तत्पुरुष|अव्ययीभाव|कर्मधारय",
+              0,
+              "संख्या से बना समास द्विगु है।"
+            ]
+          ]
+        },
+        {
+          "id": "h3",
+          "q": [
+            [
+              "'नौ दो ग्यारह होना' का अर्थ है:",
+              "'नौ दो ग्यारह होना' का अर्थ है:",
+              "भाग जाना|गिनती करना|जीतना|लड़ना",
+              "भाग जाना|गिनती करना|जीतना|लड़ना",
+              0,
+              "यह भागने के लिए प्रयुक्त होता है।"
+            ],
+            [
+              "'आँख का तारा' का अर्थ है:",
+              "'आँख का तारा' का अर्थ है:",
+              "बहुत प्रिय|चमकीला तारा|नेत्र रोग|दीपक",
+              "बहुत प्रिय|चमकीला तारा|नेत्र रोग|दीपक",
+              0,
+              "अत्यंत प्रिय व्यक्ति के लिए।"
+            ],
+            [
+              "'अंधे की लाठी' का अर्थ है:",
+              "'अंधे की लाठी' का अर्थ है:",
+              "एकमात्र सहारा|बेकार वस्तु|छड़ी|अंधा व्यक्ति",
+              "एकमात्र सहारा|बेकार वस्तु|छड़ी|अंधा व्यक्ति",
+              0,
+              "जिस पर पूरा भरोसा हो।"
+            ],
+            [
+              "'अपनी गली में कुत्ता भी शेर होता है' यह है:",
+              "'अपनी गली में कुत्ता भी शेर होता है' यह है:",
+              "मुहावरा|लोकोक्ति|संधि|समास",
+              "मुहावरा|लोकोक्ति|संधि|समास",
+              1,
+              "पूरा वाक्य होने से यह लोकोक्ति है।"
+            ]
+          ]
+        },
+        {
+          "id": "h4",
+          "q": [
+            [
+              "काव्य की आत्मा किसे कहा जाता है?",
+              "काव्य की आत्मा किसे कहा जाता है?",
+              "अलंकार|रस|छंद|भाषा",
+              "अलंकार|रस|छंद|भाषा",
+              1,
+              "रस काव्य का आनंद है।"
+            ],
+            [
+              "एक ही वर्ण की आवृत्ति से बनने वाला अलंकार है:",
+              "एक ही वर्ण की आवृत्ति से बनने वाला अलंकार है:",
+              "उपमा|अनुप्रास|रूपक|उत्प्रेक्षा",
+              "उपमा|अनुप्रास|रूपक|उत्प्रेक्षा",
+              1,
+              "अनुप्रास शब्दालंकार है।"
+            ],
+            [
+              "वीर रस का स्थायी भाव है:",
+              "वीर रस का स्थायी भाव है:",
+              "उत्साह|शोक|रति|क्रोध",
+              "उत्साह|शोक|रति|क्रोध",
+              0,
+              "वीरता का भाव उत्साह है।"
+            ]
+          ]
+        },
+        {
+          "id": "h5",
+          "q": [
+            [
+              "वाच्य के कितने भेद होते हैं?",
+              "वाच्य के कितने भेद होते हैं?",
+              "दो|तीन|चार|पाँच",
+              "दो|तीन|चार|पाँच",
+              1,
+              "कर्तृ, कर्म और भाव वाच्य।"
+            ],
+            [
+              "'मोहन ने पत्र लिखा' कौन-सा वाच्य है?",
+              "'मोहन ने पत्र लिखा' कौन-सा वाच्य है?",
+              "कर्तृवाच्य|कर्मवाच्य|भाववाच्य|संयुक्त",
+              "कर्तृवाच्य|कर्मवाच्य|भाववाच्य|संयुक्त",
+              0,
+              "कर्ता प्रधान है।"
+            ],
+            [
+              "काल के कितने मुख्य भेद हैं?",
+              "काल के कितने मुख्य भेद हैं?",
+              "दो|तीन|चार|छह",
+              "दो|तीन|चार|छह",
+              1,
+              "वर्तमान, भूत और भविष्य।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eng",
+      "chapters": [
+        {
+          "id": "e1",
+          "q": [
+            [
+              "Change into passive: She writes a letter.",
+              "कर्मवाच्य में बदलें: She writes a letter.",
+              "A letter is written by her|A letter was written by her|A letter writes by her|A letter is wrote by her",
+              "A letter is written by her|A letter was written by her|A letter writes by her|A letter is wrote by her",
+              0,
+              "Simple present passive uses is plus V3."
+            ],
+            [
+              "The past participle of go is:",
+              "Go का भूत कृदंत है:",
+              "goed|gone|went|going",
+              "goed|gone|went|going",
+              1,
+              "Go, went, gone."
+            ],
+            [
+              "She ____ here since 2015.",
+              "She ____ here since 2015.",
+              "lives|is living|has been living|lived",
+              "lives|is living|has been living|lived",
+              2,
+              "Since takes present perfect continuous."
+            ],
+            [
+              "Which sentence is in the future tense?",
+              "कौन-सा वाक्य भविष्य काल में है:",
+              "He writes|He wrote|He will write|He is writing",
+              "He writes|He wrote|He will write|He is writing",
+              2,
+              "Will plus base verb shows future."
+            ]
+          ]
+        },
+        {
+          "id": "e2",
+          "q": [
+            [
+              "To break the ice means:",
+              "To break the ice का अर्थ है:",
+              "To start a conversation|To break something|To feel cold|To end a talk",
+              "बातचीत शुरू करना|कुछ तोड़ना|ठंड लगना|बात खत्म करना",
+              0,
+              "It removes initial awkwardness."
+            ],
+            [
+              "Once in a blue moon means:",
+              "Once in a blue moon का अर्थ है:",
+              "Very often|Very rarely|Every month|At night",
+              "बहुत बार|बहुत कभी-कभी|हर महीने|रात में",
+              1,
+              "It happens almost never."
+            ],
+            [
+              "A piece of cake means:",
+              "A piece of cake का अर्थ है:",
+              "Very difficult|Very easy|Very tasty|Very costly",
+              "बहुत कठिन|बहुत आसान|बहुत स्वादिष्ट|बहुत महँगा",
+              1,
+              "It needs almost no effort."
+            ]
+          ]
+        },
+        {
+          "id": "e3",
+          "q": [
+            [
+              "He is ____ honest man.",
+              "He is ____ honest man.",
+              "a|an|the|no article",
+              "a|an|the|कोई आर्टिकल नहीं",
+              1,
+              "Honest starts with a vowel sound."
+            ],
+            [
+              "She is good ____ mathematics.",
+              "She is good ____ mathematics.",
+              "in|at|on|for",
+              "in|at|on|for",
+              1,
+              "Good at is the fixed collocation."
+            ],
+            [
+              "I have been living here ____ 2010.",
+              "I have been living here ____ 2010.",
+              "for|since|from|in",
+              "for|since|from|in",
+              1,
+              "Since is used with a point of time."
+            ],
+            [
+              "____ sun rises in the east.",
+              "____ sun rises in the east.",
+              "A|An|The|No article",
+              "A|An|The|कोई आर्टिकल नहीं",
+              2,
+              "The is used before unique objects."
+            ]
+          ]
+        },
+        {
+          "id": "e4",
+          "q": [
+            [
+              "Reading a passage quickly for the main idea is called:",
+              "मुख्य भाव जानने के लिए तेज़ पढ़ना कहलाता है:",
+              "Scanning|Skimming|Drafting|Editing",
+              "स्कैनिंग|स्किमिंग|प्रारूपण|संपादन",
+              1,
+              "Skimming gives the general sense."
+            ],
+            [
+              "Looking for a specific detail in a text is called:",
+              "पाठ में विशेष जानकारी खोजना कहलाता है:",
+              "Skimming|Scanning|Summarising|Inferring",
+              "स्किमिंग|स्कैनिंग|सारांश|अनुमान",
+              1,
+              "Scanning hunts for particular information."
+            ],
+            [
+              "A good paragraph should have:",
+              "अच्छे अनुच्छेद में होना चाहिए:",
+              "Many ideas|One main idea|No conclusion|Only examples",
+              "कई विचार|एक मुख्य भाव|कोई निष्कर्ष नहीं|केवल उदाहरण",
+              1,
+              "Unity of idea is the first rule."
+            ]
+          ]
+        },
+        {
+          "id": "e5",
+          "q": [
+            [
+              "A notice is usually written:",
+              "सूचना सामान्यतः कहाँ लिखी जाती है:",
+              "In a box|In a circle|In a table|In a letter",
+              "बॉक्स में|वृत्त में|सारणी में|पत्र में",
+              0,
+              "The box makes it stand out."
+            ],
+            [
+              "A formal letter ends with:",
+              "औपचारिक पत्र किससे समाप्त होता है:",
+              "Yours lovingly|Yours faithfully|Best wishes|Take care",
+              "Yours lovingly|Yours faithfully|Best wishes|Take care",
+              1,
+              "Faithfully is used for unknown receivers."
+            ],
+            [
+              "An essay should have:",
+              "निबंध में होना चाहिए:",
+              "Only examples|Introduction, body and conclusion|Only a conclusion|No paragraphs",
+              "केवल उदाहरण|प्रस्तावना, मुख्य भाग व उपसंहार|केवल उपसंहार|कोई अनुच्छेद नहीं",
+              1,
+              "This three part structure keeps it organised."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
