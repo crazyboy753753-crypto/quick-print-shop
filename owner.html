@@ -509,9 +509,8 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
 .nav-item.active svg { stroke-width: 2.1; }
 .nav-item:active { opacity: .7; }
 
-/* screens sit inside the shell */
 .canvas-wrap { margin-top: 12px; background: #eef0f6; border-radius: 12px; padding: 10px; display: flex; justify-content: center; }
-.canvas-wrap canvas { display: block; max-height: 320px; max-width: 100%; width: auto; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(20,22,28,.08); }
+.canvas-wrap canvas { display: block; max-height: 230px; max-width: 100%; width: auto; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(20,22,28,.08); }
 
 /* screens sit inside the shell */
 .app-main .card { margin-top: 0; margin-bottom: 12px; }
@@ -787,6 +786,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
       <div class="notice err hidden" id="loginErr" style="text-align:left"></div>
       <button class="btn primary block" type="submit" style="margin-top:14px">Unlock dashboard</button>
     </form>
+    <button class="btn block hidden" id="bioLogin" style="margin-top:10px">Fingerprint se kholo</button>
     <p class="small muted" style="margin-top:16px">Offline mode — bills, stock and udhar stay on this phone. No internet needed.</p>
   </div>
 </div>
@@ -1073,7 +1073,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
     </section>
 
     <!-- ========================================================= udhar -->
-    <section id="tab-format" class="screen hidden">
+    <section id="tab-format" class="screen hidden" style="padding-bottom:96px">
     <div class="screen-head">
       <h1>Print format</h1>
       <p>Passport photos and Aadhaar cards, ready to print on A4.</p>
@@ -1081,9 +1081,10 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
 
     <div class="card">
       <div class="card-head"><h2>Passport size photo</h2></div>
-      <label class="field"><span class="lbl">Photo</span><input type="file" id="ppFile" accept="image/*" /></label>
+      <label class="field"><span class="lbl">Photos</span><input type="file" id="ppFile" accept="image/*" multiple /></label>
+      <div id="ppList" class="small" style="margin-bottom:8px"></div>
       <div class="grid-2">
-        <label class="field"><span class="lbl">How many pieces</span><input type="number" id="ppCount" value="5" min="1" max="40" /></label>
+        <label class="field"><span class="lbl">Pieces per photo</span><input type="number" id="ppCount" value="5" min="1" max="40" /></label>
         <label class="field"><span class="lbl">Background</span>
           <select id="ppBg">
             <option value="none">Keep original</option>
@@ -1096,7 +1097,8 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" id="ppBuild">Make sheet</button>
         <button class="btn primary" id="ppPrint">Print</button>
-        <button class="btn ghost" id="ppClear">Remove photo</button>
+        <button class="btn" id="ppMore">Add more photo</button>
+        <button class="btn ghost" id="ppClear">Remove all</button>
       </div>
       <div class="canvas-wrap"><canvas id="ppCanvas"></canvas></div>
     </div>
@@ -1120,7 +1122,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
   <section id="tab-udhar" class="screen hidden">
       <div class="screen-head with-action">
         <div>
-          <h1>Udhar</h1>
+          <h1>Customers</h1>
           <p>Customer-wise pending money, payments and reminders.</p>
         </div>
         <button class="btn primary" id="addCustomerBtn">+ Customer</button>
@@ -1156,7 +1158,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
           <button class="action-tile" data-goto="bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Bills</span></button>
           <button class="action-tile" data-goto="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Stock</span></button>
           <button class="action-tile" data-goto="items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"/><circle cx="8" cy="8" r="1.4"/></svg><span>Rates</span></button>
-          <button class="action-tile" data-goto="udhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 19.5h16"/><path d="M8 7h8M8 11h5"/></svg><span>Udhar</span></button>
+          <button class="action-tile" data-goto="udhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 19.5h16"/><path d="M8 7h8M8 11h5"/></svg><span>Customers</span></button>
           <button class="action-tile" id="pfBackup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg><span>Backup CSV</span></button>
         </div>
       </div>
@@ -1178,6 +1180,16 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
       <div class="screen-head">
         <h1>Settings</h1>
         <p>Shop details, PIN, backup and the customer QR.</p>
+      </div>
+
+      <div class="card tight" id="bioCard">
+        <div class="card-head"><h2>Fingerprint login</h2></div>
+        <p class="small muted" style="margin-bottom:10px">PIN ki jagah phone ki fingerprint se dashboard kholo. (Chrome/browser me chalta hai.)</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="bioEnable">Fingerprint on karo</button>
+          <button class="btn ghost" id="bioRemove">Hatao</button>
+        </div>
+        <div class="small muted" id="bioState" style="margin-top:8px"></div>
       </div>
 
       <div class="card tight" id="notifyCard">
@@ -1278,35 +1290,23 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
   <!-- bottom navigation -->
   <nav class="bottomnav" id="tabs">
     <div class="bottomnav-inner">
+      <button class="nav-item active" data-tab="counter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5" /><path d="M5.5 9.5V20a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V9.5" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="udhar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="8" r="3.2" /><path d="M2.8 20c.6-3.4 3.1-5.2 6.2-5.2s5.6 1.8 6.2 5.2" /><path d="M16.5 5.2a3 3 0 0 1 0 5.6M18 14.9c2 .6 3.2 2.2 3.6 4.6" />
+        </svg>
+        <span>Customers</span>
+      </button>
       <button class="nav-item" data-tab="orders">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 2h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" /><path d="M9 9h6M9 13h6M9 17h4" />
         </svg>
         <span>Orders</span>
-      </button>
-      <button class="nav-item active" data-tab="counter">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="2.5" width="16" height="19" rx="2.5" /><path d="M8 7h8" /><path d="M8 12h2M12 12h2M16 12h0M8 16.5h2M12 16.5h2M16 16.5h0" />
-        </svg>
-        <span>Dashboard</span>
-      </button>
-      <button class="nav-item" data-tab="bills">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z" /><path d="M9 8h6M9 12h6" />
-        </svg>
-        <span>Bills</span>
-      </button>
-      <button class="nav-item" data-tab="stock">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 8l9-5 9 5v8l-9 5-9-5z" /><path d="M3 8l9 5 9-5M12 13v8" />
-        </svg>
-        <span>Stock</span>
-      </button>
-      <button class="nav-item" data-tab="items">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z" /><circle cx="8" cy="8" r="1.4" />
-        </svg>
-        <span>Rates</span>
       </button>
       <button class="nav-item" data-tab="format">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1314,11 +1314,11 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
         </svg>
         <span>Format</span>
       </button>
-      <button class="nav-item" data-tab="udhar">
+      <button class="nav-item" data-tab="profile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z" /><path d="M4 19.5h16" /><path d="M8 7h8M8 11h5" />
+          <circle cx="12" cy="8" r="3.6" /><path d="M4.5 20.5c.9-4 3.9-6 7.5-6s6.6 2 7.5 6" />
         </svg>
-        <span>Udhar</span>
+        <span>Profile</span>
       </button>
     </div>
   </nav>
@@ -5107,7 +5107,7 @@ $('#saveBill').addEventListener('click', async () => {
   }
 
   const items = S.cart.map((l) => {
-    if (l.kind === 'print') return { kind: 'print', printTypeId: l.printTypeId, pages: Math.max(1, Math.round(num(l.qty, 1))), copies: 1, rate: num(l.rate, 0) };
+    if (l.kind === 'print') return { kind: 'print', printTypeId: l.printTypeId, pages: Math.max(1, Math.round(num(l.qty, 1))), copies: 1 };
     if (l.kind === 'product') return { kind: 'product', productId: l.productId, qty: l.qty, rate: l.rate };
     return { kind: 'custom', name: l.name, qty: l.qty, rate: l.rate, stockId: l.stockId, consume: l.consume };
   });
@@ -6696,7 +6696,6 @@ checkSession();
 </script>
 
 <script>window.QPS_OFFLINE = false;</script>
-
 <script>
 /* ============================================================ print format */
 
@@ -6707,7 +6706,7 @@ checkSession();
   const PASSPORT = { w: mm(35), h: mm(45) };
   const AADHAAR = { w: mm(85.6), h: mm(54) };
 
-  const state = { ppImg: null, adFront: null, adBack: null, ppUrl: '', adUrl: '' };
+  const state = { ppPhotos: [], adFront: null, adBack: null, ppUrl: '', adUrl: '' };
 
   function loadImage(file, done) {
     const reader = new FileReader();
@@ -6776,7 +6775,13 @@ checkSession();
           const pctx = person.getContext('2d');
           pctx.drawImage(res.image, 0, 0, w, h);
           pctx.globalCompositeOperation = 'destination-in';
-          pctx.drawImage(res.segmentationMask, 0, 0, w, h);
+          const soft = document.createElement('canvas');
+          soft.width = w;
+          soft.height = h;
+          const sctx = soft.getContext('2d');
+          sctx.filter = 'blur(2px)';
+          sctx.drawImage(res.segmentationMask, 0, 0, w, h);
+          pctx.drawImage(soft, 0, 0);
 
           ctx.drawImage(person, 0, 0);
           resolve(true);
@@ -6892,7 +6897,7 @@ checkSession();
   }
 
   async function buildPassport() {
-    const count = Math.max(1, Math.min(40, Number(document.getElementById('ppCount').value) || 5));
+    const defaultCount = Math.max(1, Math.min(40, Number(document.getElementById('ppCount').value) || 5));
     const colour = document.getElementById('ppBg').value;
     const canvas = document.getElementById('ppCanvas');
     canvas.width = A4.w;
@@ -6900,31 +6905,117 @@ checkSession();
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, A4.w, A4.h);
-    if (!state.ppImg) {
+
+    if (!state.ppPhotos.length) {
       ctx.fillStyle = '#9aa2b5';
       ctx.font = '40px Arial';
-      ctx.fillText('Choose a photo first', mm(20), mm(30));
+      ctx.fillText('Add a photo first', mm(20), mm(30));
+      state.ppUrl = canvas.toDataURL('image/jpeg', 0.92);
       return;
     }
-    let prepared = null;
-    if (colour !== 'none') prepared = await aiCutout(state.ppImg, colour);
-    if (!prepared) prepared = paintBackground(state.ppImg, colour);
+
+    const statusBox = document.getElementById('ppStatus');
+    const queue = [];
+    for (const entry of state.ppPhotos) {
+      const count = Math.max(1, Math.min(40, entry.count || defaultCount));
+      let prepared = entry.prepared && entry.preparedColour === colour ? entry.prepared : null;
+      if (!prepared) {
+        if (statusBox) statusBox.textContent = 'Background hata raha hoon… (' + state.ppPhotos.length + ' photo)';
+        if (colour !== 'none') prepared = await aiCutout(entry.img, colour);
+        if (!prepared) prepared = paintBackground(entry.img, colour);
+        entry.prepared = prepared;
+        entry.preparedColour = colour;
+      }
+      for (let i = 0; i < count; i++) queue.push(prepared);
+    }
+    if (statusBox) statusBox.textContent = state.ppPhotos.length + ' photo · ' + queue.length + ' pieces';
+
     const gap = mm(5);
     const perRow = Math.max(1, Math.floor((A4.w - mm(14) + gap) / (PASSPORT.w + gap)));
     let placed = 0;
     let row = 0;
-    while (placed < count) {
-      const inRow = Math.min(perRow, count - placed);
+    while (placed < queue.length) {
+      const inRow = Math.min(perRow, queue.length - placed);
       const rowWidth = inRow * PASSPORT.w + (inRow - 1) * gap;
       const startX = Math.round((A4.w - rowWidth) / 2);
       const y = mm(15) + row * (PASSPORT.h + gap);
       for (let i = 0; i < inRow; i++) {
-        drawCover(ctx, prepared, { x: startX + i * (PASSPORT.w + gap), y, w: PASSPORT.w, h: PASSPORT.h });
+        drawCover(ctx, queue[placed + i], { x: startX + i * (PASSPORT.w + gap), y, w: PASSPORT.w, h: PASSPORT.h });
       }
       placed += inRow;
       row++;
     }
     state.ppUrl = canvas.toDataURL('image/jpeg', 0.92);
+  }
+
+  function renderPpList() {
+    const box = document.getElementById('ppList');
+    if (!box) return;
+    if (!state.ppPhotos.length) { box.innerHTML = '<span class="muted">Abhi koi photo nahi</span>'; return; }
+    box.innerHTML = state.ppPhotos.map((p, i) => `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <img src="${p.img.src}" style="width:38px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line)" />
+        <span style="flex:1">Photo ${i + 1}</span>
+        <input type="number" min="1" max="40" value="${p.count}" data-ppcount="${i}" style="width:64px;padding:6px;border:1px solid var(--line);border-radius:8px" />
+        <button class="btn small ghost" data-ppremove="${i}" type="button">×</button>
+      </div>`).join('');
+  }
+
+  /* trims the photo down to the card itself (the rest of the frame is dropped) */
+  function autoCropCard(img) {
+    try {
+      const maxSide = 1200;
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+
+      const pick = (x, y) => {
+        const p = (y * w + x) * 4;
+        return [data[p], data[p + 1], data[p + 2]];
+      };
+      const samples = [];
+      for (let x = 0; x < w; x += Math.max(1, Math.round(w / 40))) { samples.push(pick(x, 0)); samples.push(pick(x, h - 1)); }
+      for (let y = 0; y < h; y += Math.max(1, Math.round(h / 40))) { samples.push(pick(0, y)); samples.push(pick(w - 1, y)); }
+      const avg = samples.reduce((a, c) => [a[0] + c[0], a[1] + c[1], a[2] + c[2]], [0, 0, 0]).map((v) => v / samples.length);
+
+      const rows = new Uint32Array(h);
+      const cols = new Uint32Array(w);
+      let total = 0;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const p = (y * w + x) * 4;
+          const dr = data[p] - avg[0], dg = data[p + 1] - avg[1], db = data[p + 2] - avg[2];
+          if (Math.sqrt(dr * dr + dg * dg + db * db) > 70) { rows[y]++; cols[x]++; total++; }
+        }
+      }
+      if (total < w * h * 0.12) return canvas;
+
+      const rowLimit = Math.max(2, Math.round(w * 0.06));
+      const colLimit = Math.max(2, Math.round(h * 0.06));
+      let top = 0, bottom = h - 1, left = 0, right = w - 1;
+      while (top < h && rows[top] < rowLimit) top++;
+      while (bottom > top && rows[bottom] < rowLimit) bottom--;
+      while (left < w && cols[left] < colLimit) left++;
+      while (right > left && cols[right] < colLimit) right--;
+
+      const cw = right - left + 1;
+      const ch = bottom - top + 1;
+      if (cw < w * 0.25 || ch < h * 0.15) return canvas;
+
+      const out = document.createElement('canvas');
+      out.width = cw;
+      out.height = ch;
+      out.getContext('2d').drawImage(canvas, left, top, cw, ch, 0, 0, cw, ch);
+      return out;
+    } catch (e) {
+      return null;
+    }
   }
 
   async function buildAadhaar() {
@@ -6946,8 +7037,8 @@ checkSession();
     const startX = Math.round((A4.w - totalW) / 2);
     for (let c = 0; c < copies; c++) {
       const y = mm(15) + c * (AADHAAR.h + mm(6));
-      if (state.adFront) drawCover(ctx, state.adFront, { x: startX, y, w: AADHAAR.w, h: AADHAAR.h });
-      if (state.adBack) drawCover(ctx, state.adBack, { x: startX + AADHAAR.w + gap, y, w: AADHAAR.w, h: AADHAAR.h });
+      if (state.adFront) drawCover(ctx, autoCropCard(state.adFront) || state.adFront, { x: startX, y, w: AADHAAR.w, h: AADHAAR.h });
+      if (state.adBack) drawCover(ctx, autoCropCard(state.adBack) || state.adBack, { x: startX + AADHAAR.w + gap, y, w: AADHAAR.w, h: AADHAAR.h });
     }
     state.adUrl = canvas.toDataURL('image/jpeg', 0.92);
   }
@@ -6971,10 +7062,40 @@ checkSession();
   }
 
   document.getElementById('ppFile').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    loadImage(file, (img) => { state.ppImg = img; buildPassport(); });
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const defaultCount = Math.max(1, Math.min(40, Number(document.getElementById('ppCount').value) || 5));
+    let pending = files.length;
+    files.forEach((file) => {
+      loadImage(file, (img) => {
+        state.ppPhotos.push({ img, count: defaultCount });
+        pending--;
+        if (pending === 0) { renderPpList(); buildPassport(); }
+      });
+    });
+    e.target.value = '';
   });
+
+  const ppMore = document.getElementById('ppMore');
+  if (ppMore) ppMore.addEventListener('click', () => document.getElementById('ppFile').click());
+
+  const ppList = document.getElementById('ppList');
+  if (ppList) {
+    ppList.addEventListener('input', (e) => {
+      const idx = e.target.getAttribute('data-ppcount');
+      if (idx === null) return;
+      const entry = state.ppPhotos[Number(idx)];
+      if (entry) entry.count = Math.max(1, Math.min(40, Number(e.target.value) || 1));
+      buildPassport();
+    });
+    ppList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ppremove]');
+      if (!btn) return;
+      state.ppPhotos.splice(Number(btn.getAttribute('data-ppremove')), 1);
+      renderPpList();
+      buildPassport();
+    });
+  }
   document.getElementById('adFront').addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
@@ -6991,15 +7112,16 @@ checkSession();
   document.getElementById('ppBuild').addEventListener('click', buildPassport);
   document.getElementById('adBuild').addEventListener('click', buildAadhaar);
   document.getElementById('ppClear').addEventListener('click', () => {
-    state.ppImg = null;
+    state.ppPhotos = [];
     state.ppUrl = '';
     document.getElementById('ppFile').value = '';
+    renderPpList();
     const c = document.getElementById('ppCanvas');
     c.width = 600; c.height = 300;
     const ctx = c.getContext('2d');
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
     ctx.fillStyle = '#9aa2b5'; ctx.font = '26px Arial';
-    ctx.fillText('Photo removed — choose a new photo', 20, 60);
+    ctx.fillText('Photos removed', 20, 60);
     if (window.toast) toast('Photo removed');
   });
 
@@ -7023,6 +7145,141 @@ checkSession();
 
   window.__buildPassport = buildPassport;
   window.__buildAadhaar = buildAadhaar;
+})();
+</script>
+<script>
+
+/* ============================================================ fingerprint */
+
+(function () {
+  const KEY = 'qps_bio_v1';
+
+  function supported() {
+    return Boolean(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+  }
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  function write(value) {
+    if (value) localStorage.setItem(KEY, JSON.stringify(value));
+    else localStorage.removeItem(KEY);
+  }
+
+  function b64(buf) {
+    return btoa(String.fromCharCode.apply(null, new Uint8Array(buf)));
+  }
+
+  function fromB64(text) {
+    const raw = atob(text);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function randomChallenge() {
+    const bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    return bytes;
+  }
+
+  async function enable() {
+    const saved = read();
+    if (saved) return true;
+    const pin = window.prompt('Apna PIN daalo (fingerprint isi PIN se judega)');
+    if (!pin) return false;
+    try {
+      await fetch('/api/owner/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin }),
+      }).then((r) => { if (!r.ok) throw new Error('PIN galat hai'); });
+
+      const credential = await navigator.credentials.create({
+        publicKey: {
+          challenge: randomChallenge(),
+          rp: { name: 'Quick Print Shop', id: location.hostname },
+          user: {
+            id: new TextEncoder().encode('owner-' + location.hostname),
+            name: 'owner',
+            displayName: 'Shop owner',
+          },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+          timeout: 60000,
+          attestation: 'none',
+        },
+      });
+
+      if (!credential) return false;
+      write({ id: b64(credential.rawId), pin: btoa(pin) });
+      render();
+      if (window.toast) toast('Fingerprint on ho gaya');
+      return true;
+    } catch (e) {
+      if (window.toast) toast(e.message || 'Fingerprint on nahi hua', true);
+      return false;
+    }
+  }
+
+  async function unlock() {
+    const saved = read();
+    if (!saved) return false;
+    try {
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: randomChallenge(),
+          rpId: location.hostname,
+          allowCredentials: [{ type: 'public-key', id: fromB64(saved.id) }],
+          userVerification: 'required',
+          timeout: 60000,
+        },
+      });
+      if (!assertion) return false;
+      await api('/api/owner/login', { method: 'POST', body: JSON.stringify({ pin: atob(saved.pin) }) });
+      await enterApp();
+      return true;
+    } catch (e) {
+      if (window.toast) toast('Fingerprint match nahi hui', true);
+      return false;
+    }
+  }
+
+  function render() {
+    const saved = read();
+    const ok = supported();
+
+    const loginBtn = document.getElementById('bioLogin');
+    if (loginBtn) loginBtn.classList.toggle('hidden', !(ok && saved));
+
+    const state = document.getElementById('bioState');
+    const enableBtn = document.getElementById('bioEnable');
+    const removeBtn = document.getElementById('bioRemove');
+    if (state) {
+      state.textContent = !ok
+        ? 'Is browser me fingerprint support nahi hai (Chrome me kholo).'
+        : saved ? 'Fingerprint on hai — login screen par button dikhega.' : 'Fingerprint off hai.';
+    }
+    if (enableBtn) enableBtn.classList.toggle('hidden', !ok || Boolean(saved));
+    if (removeBtn) removeBtn.classList.toggle('hidden', !saved);
+  }
+
+  document.addEventListener('DOMContentLoaded', render);
+  setTimeout(render, 400);
+
+  const loginBtn = document.getElementById('bioLogin');
+  if (loginBtn) loginBtn.addEventListener('click', unlock);
+
+  const enableBtn = document.getElementById('bioEnable');
+  if (enableBtn) enableBtn.addEventListener('click', enable);
+
+  const removeBtn = document.getElementById('bioRemove');
+  if (removeBtn) removeBtn.addEventListener('click', () => {
+    write(null);
+    render();
+    if (window.toast) toast('Fingerprint hata diya');
+  });
 })();
 </script>
 </body>
