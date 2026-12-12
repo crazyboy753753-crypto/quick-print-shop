@@ -509,8 +509,8 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
 .nav-item.active svg { stroke-width: 2.1; }
 .nav-item:active { opacity: .7; }
 
-.canvas-wrap { margin-top: 12px; background: #eef0f6; border-radius: 12px; padding: 10px; display: flex; justify-content: center; }
-.canvas-wrap canvas { display: block; max-height: 260px; max-width: 100%; width: auto; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(20,22,28,.08); }
+.canvas-wrap { margin-top: 12px; background: #f3f5fa; border-radius: 12px; padding: 8px; display: flex; justify-content: center; min-height: 90px; align-items: center; }
+.canvas-wrap canvas { display: block; max-height: 250px; max-width: 100%; width: auto; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(20,22,28,.08); }
 
 /* screens sit inside the shell */
 .app-main .card { margin-top: 0; margin-bottom: 12px; }
@@ -522,6 +522,34 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
   .screen-head h1 { font-size: 19px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .bottomnav-inner { max-width: none; }
+
+  /* ---- print format screen ---- */
+  #tab-format .card { padding: 14px; }
+  #tab-format .card-head h2 { font-size: 15px; }
+  #tab-format .fmt-pick {
+    width: 100%; border: 1.5px dashed #c7cdf0; background: #f7f8ff; color: var(--brand);
+    border-radius: 14px; padding: 15px; font-size: 13.5px; font-weight: 750; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  #tab-format .fmt-pick:active { background: #eef0ff; }
+  #tab-format .fmt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  #tab-format .fmt-grid .lbl { font-size: 11px; font-weight: 700; color: #6b7280; display: block; margin-bottom: 5px; }
+  #tab-format .fmt-grid input, #tab-format .fmt-grid select {
+    width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+    font-size: 15px; background: #fff; font-family: inherit;
+  }
+  #tab-format .fmt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  #tab-format .fmt-actions .wide { grid-column: 1 / -1; }
+  #tab-format .fmt-actions button {
+    padding: 14px 10px; border-radius: 13px; font-size: 13.5px; font-weight: 750; border: 0; font-family: inherit; cursor: pointer;
+  }
+  #tab-format .fmt-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 14px rgba(63,62,232,.25); }
+  #tab-format .fmt-second { background: #eef0ff; color: var(--brand); }
+  #tab-format .fmt-ghost { background: #f3f4f8; color: #6b7280; }
+  #tab-format .canvas-wrap { margin-top: 12px; background: #f3f5fa; border-radius: 14px; padding: 10px; display: flex; justify-content: center; align-items: center; min-height: 96px; }
+  #tab-format .canvas-wrap canvas { max-height: 210px; max-width: 100%; width: auto; height: auto; border-radius: 8px; background: #fff; box-shadow: 0 3px 10px rgba(20,22,28,.08); }
+  #tab-format #ppList img { width: 44px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+
   .nav-item { font-size: 10px; }
 }
 
@@ -1070,43 +1098,56 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
 
     <div class="card">
       <div class="card-head"><h2>Passport size photo</h2></div>
-      <label class="field"><span class="lbl">Photos</span><input type="file" id="ppFile" accept="image/*" multiple /></label>
-      <div id="ppList" class="small" style="margin-bottom:8px"></div>
-      <div class="grid-2">
-        <label class="field"><span class="lbl">Pieces per photo</span><input type="number" id="ppCount" value="5" min="1" max="40" /></label>
-        <label class="field"><span class="lbl">Background</span>
+
+      <input type="file" id="ppFile" accept="image/*" multiple class="hidden" />
+      <button class="fmt-pick" id="ppPick">+ Photo add karo</button>
+      <div id="ppList" class="small" style="margin-top:10px"></div>
+
+      <div class="fmt-grid">
+        <div><span class="lbl">Pieces per photo</span><input type="number" id="ppCount" value="5" min="1" max="40" /></div>
+        <div><span class="lbl">Background</span>
           <select id="ppBg">
             <option value="none">Keep original</option>
             <option value="white">White</option>
             <option value="blue">Blue</option>
             <option value="grey">Light grey</option>
           </select>
-        </label>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="ppBuild">Make sheet</button>
-        <button class="btn primary" id="ppPrint">Print</button>
-        <button class="btn" id="ppMore">Add more photo</button>
-        <button class="btn ghost" id="ppClear">Remove all</button>
+
+      <div class="fmt-actions">
+        <button class="fmt-primary wide" id="ppBuild">Make sheet</button>
+        <button class="fmt-second" id="ppPrint">Print</button>
+        <button class="fmt-ghost" id="ppClear">Clear</button>
       </div>
-      <div class="canvas-wrap"><canvas id="ppCanvas"></canvas></div>
+      <div class="small muted" id="ppStatus" style="margin-top:8px"></div>
+
+      <div class="canvas-wrap"><div class="small muted" id="ppEmpty">Photo chuno, phir "Make sheet" dabao — A4 par saj jayega.</div><canvas id="ppCanvas" class="hidden"></canvas></div>
     </div>
 
     <div class="card">
-      <div class="card-head"><h2>Aadhaar card (front &amp; back)</h2></div>
-      <div class="grid-2">
-        <label class="field"><span class="lbl">Front side</span><input type="file" id="adFront" accept="image/*" /></label>
-        <label class="field"><span class="lbl">Back side</span><input type="file" id="adBack" accept="image/*" /></label>
+      <div class="card-head"><h2>Aadhaar card</h2></div>
+
+      <input type="file" id="adFront" accept="image/*" class="hidden" />
+      <input type="file" id="adBack" accept="image/*" class="hidden" />
+      <div class="fmt-grid">
+        <button class="fmt-pick" id="adPickFront">+ Front side</button>
+        <button class="fmt-pick" id="adPickBack">+ Back side</button>
       </div>
-      <label class="field"><span class="lbl">Copies</span><input type="number" id="adCount" value="1" min="1" max="4" /></label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="adBuild">Make sheet</button>
-        <button class="btn primary" id="adPrint">Print</button>
-        <button class="btn ghost" id="adClear">Remove photos</button>
+
+      <div class="fmt-grid" style="grid-template-columns:1fr">
+        <div><span class="lbl">Copies</span><input type="number" id="adCount" value="1" min="1" max="4" /></div>
       </div>
-      <div class="canvas-wrap"><canvas id="adCanvas"></canvas></div>
+
+      <div class="fmt-actions">
+        <button class="fmt-primary wide" id="adBuild">Make sheet</button>
+        <button class="fmt-second" id="adPrint">Print</button>
+        <button class="fmt-ghost" id="adClear">Clear</button>
+      </div>
+
+      <div class="canvas-wrap"><div class="small muted" id="adEmpty">Front aur back chuno, phir "Make sheet" dabao.</div><canvas id="adCanvas" class="hidden"></canvas></div>
     </div>
-  </section>
+    </section>
 
   <section id="tab-udhar" class="screen hidden">
       <div class="screen-head with-action">
@@ -6350,9 +6391,14 @@ function urlBase64ToUint8Array(base64String) {
 }
 
 function renderNotifyCard() {
-  if (window.QPS_OFFLINE) {
-    const card = $('#notifyCard');
-    if (card) card.classList.add('hidden');
+  const card = $('#notifyCard');
+  // inside the app the phone watches for orders by itself — no browser push card
+  if (window.QPS_OFFLINE || window.AndroidBridge) {
+    if (card) {
+      card.classList.remove('hidden');
+      card.innerHTML = '<div class="card-head"><h2>Order notifications</h2></div>'
+        + '<p class="small muted" style="margin-bottom:0">App khud order check karti hai — naya order aate hi phone par notification aayegi. Kuch karne ki zarurat nahi.</p>';
+    }
     return;
   }
   const state = $('#notifyState');
@@ -6949,6 +6995,9 @@ checkSession();
       row++;
     }
     state.ppUrl = canvas.toDataURL('image/jpeg', 0.92);
+    canvas.classList.remove('hidden');
+    const hint = document.getElementById('ppEmpty');
+    if (hint) hint.classList.add('hidden');
   }
 
   function renderPpList() {
@@ -7044,6 +7093,9 @@ checkSession();
       if (state.adBack) drawCover(ctx, autoCropCard(state.adBack) || state.adBack, { x: startX + AADHAAR.w + gap, y, w: AADHAAR.w, h: AADHAAR.h });
     }
     state.adUrl = canvas.toDataURL('image/jpeg', 0.92);
+    canvas.classList.remove('hidden');
+    const hint = document.getElementById('adEmpty');
+    if (hint) hint.classList.add('hidden');
   }
 
   function printSheet(dataUrl, title) {
@@ -7079,8 +7131,13 @@ checkSession();
     e.target.value = '';
   });
 
-  const ppMore = document.getElementById('ppMore');
-  if (ppMore) ppMore.addEventListener('click', () => document.getElementById('ppFile').click());
+  const ppPick = document.getElementById('ppPick');
+  if (ppPick) ppPick.addEventListener('click', () => document.getElementById('ppFile').click());
+
+  const adPickFront = document.getElementById('adPickFront');
+  if (adPickFront) adPickFront.addEventListener('click', () => document.getElementById('adFront').click());
+  const adPickBack = document.getElementById('adPickBack');
+  if (adPickBack) adPickBack.addEventListener('click', () => document.getElementById('adBack').click());
 
   const ppList = document.getElementById('ppList');
   if (ppList) {
