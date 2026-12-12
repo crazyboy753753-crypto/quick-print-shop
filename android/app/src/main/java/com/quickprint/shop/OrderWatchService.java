@@ -87,7 +87,7 @@ public class OrderWatchService extends Service {
             public void run() {
                 HttpURLConnection conn = null;
                 try {
-                    String since = ShopPrefs.lastSeen(this);
+                    String since = ShopPrefs.lastSeen(OrderWatchService.this);
                     String url = base + "/api/feed?key=" + URLEncoder.encode(key, "UTF-8")
                             + (since.isEmpty() ? "" : "&since=" + URLEncoder.encode(since, "UTF-8"));
                     conn = (HttpURLConnection) new URL(url).openConnection();
