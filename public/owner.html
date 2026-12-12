@@ -786,6 +786,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
       <div class="notice err hidden" id="loginErr" style="text-align:left"></div>
       <button class="btn primary block" type="submit" style="margin-top:14px">Unlock dashboard</button>
     </form>
+    <button class="btn block hidden" id="bioLogin" style="margin-top:10px">Fingerprint se kholo</button>
     <p class="small muted" style="margin-top:16px">Offline mode — bills, stock and udhar stay on this phone. No internet needed.</p>
   </div>
 </div>
@@ -1121,7 +1122,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
   <section id="tab-udhar" class="screen hidden">
       <div class="screen-head with-action">
         <div>
-          <h1>Udhar</h1>
+          <h1>Customers</h1>
           <p>Customer-wise pending money, payments and reminders.</p>
         </div>
         <button class="btn primary" id="addCustomerBtn">+ Customer</button>
@@ -1157,7 +1158,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
           <button class="action-tile" data-goto="bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Bills</span></button>
           <button class="action-tile" data-goto="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Stock</span></button>
           <button class="action-tile" data-goto="items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"/><circle cx="8" cy="8" r="1.4"/></svg><span>Rates</span></button>
-          <button class="action-tile" data-goto="udhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 19.5h16"/><path d="M8 7h8M8 11h5"/></svg><span>Udhar</span></button>
+          <button class="action-tile" data-goto="udhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 19.5h16"/><path d="M8 7h8M8 11h5"/></svg><span>Customers</span></button>
           <button class="action-tile" id="pfBackup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg><span>Backup CSV</span></button>
         </div>
       </div>
@@ -1179,6 +1180,16 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
       <div class="screen-head">
         <h1>Settings</h1>
         <p>Shop details, PIN, backup and the customer QR.</p>
+      </div>
+
+      <div class="card tight" id="bioCard">
+        <div class="card-head"><h2>Fingerprint login</h2></div>
+        <p class="small muted" style="margin-bottom:10px">PIN ki jagah phone ki fingerprint se dashboard kholo. (Chrome/browser me chalta hai.)</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="bioEnable">Fingerprint on karo</button>
+          <button class="btn ghost" id="bioRemove">Hatao</button>
+        </div>
+        <div class="small muted" id="bioState" style="margin-top:8px"></div>
       </div>
 
       <div class="card tight" id="notifyCard">
@@ -1279,35 +1290,23 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
   <!-- bottom navigation -->
   <nav class="bottomnav" id="tabs">
     <div class="bottomnav-inner">
+      <button class="nav-item active" data-tab="counter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5" /><path d="M5.5 9.5V20a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V9.5" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="udhar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="8" r="3.2" /><path d="M2.8 20c.6-3.4 3.1-5.2 6.2-5.2s5.6 1.8 6.2 5.2" /><path d="M16.5 5.2a3 3 0 0 1 0 5.6M18 14.9c2 .6 3.2 2.2 3.6 4.6" />
+        </svg>
+        <span>Customers</span>
+      </button>
       <button class="nav-item" data-tab="orders">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 2h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" /><path d="M9 9h6M9 13h6M9 17h4" />
         </svg>
         <span>Orders</span>
-      </button>
-      <button class="nav-item active" data-tab="counter">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="2.5" width="16" height="19" rx="2.5" /><path d="M8 7h8" /><path d="M8 12h2M12 12h2M16 12h0M8 16.5h2M12 16.5h2M16 16.5h0" />
-        </svg>
-        <span>Dashboard</span>
-      </button>
-      <button class="nav-item" data-tab="bills">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z" /><path d="M9 8h6M9 12h6" />
-        </svg>
-        <span>Bills</span>
-      </button>
-      <button class="nav-item" data-tab="stock">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 8l9-5 9 5v8l-9 5-9-5z" /><path d="M3 8l9 5 9-5M12 13v8" />
-        </svg>
-        <span>Stock</span>
-      </button>
-      <button class="nav-item" data-tab="items">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z" /><circle cx="8" cy="8" r="1.4" />
-        </svg>
-        <span>Rates</span>
       </button>
       <button class="nav-item" data-tab="format">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1315,11 +1314,11 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
         </svg>
         <span>Format</span>
       </button>
-      <button class="nav-item" data-tab="udhar">
+      <button class="nav-item" data-tab="profile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z" /><path d="M4 19.5h16" /><path d="M8 7h8M8 11h5" />
+          <circle cx="12" cy="8" r="3.6" /><path d="M4.5 20.5c.9-4 3.9-6 7.5-6s6.6 2 7.5 6" />
         </svg>
-        <span>Udhar</span>
+        <span>Profile</span>
       </button>
     </div>
   </nav>
@@ -7146,6 +7145,141 @@ checkSession();
 
   window.__buildPassport = buildPassport;
   window.__buildAadhaar = buildAadhaar;
+})();
+</script>
+<script>
+
+/* ============================================================ fingerprint */
+
+(function () {
+  const KEY = 'qps_bio_v1';
+
+  function supported() {
+    return Boolean(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+  }
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  function write(value) {
+    if (value) localStorage.setItem(KEY, JSON.stringify(value));
+    else localStorage.removeItem(KEY);
+  }
+
+  function b64(buf) {
+    return btoa(String.fromCharCode.apply(null, new Uint8Array(buf)));
+  }
+
+  function fromB64(text) {
+    const raw = atob(text);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function randomChallenge() {
+    const bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    return bytes;
+  }
+
+  async function enable() {
+    const saved = read();
+    if (saved) return true;
+    const pin = window.prompt('Apna PIN daalo (fingerprint isi PIN se judega)');
+    if (!pin) return false;
+    try {
+      await fetch('/api/owner/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin }),
+      }).then((r) => { if (!r.ok) throw new Error('PIN galat hai'); });
+
+      const credential = await navigator.credentials.create({
+        publicKey: {
+          challenge: randomChallenge(),
+          rp: { name: 'Quick Print Shop', id: location.hostname },
+          user: {
+            id: new TextEncoder().encode('owner-' + location.hostname),
+            name: 'owner',
+            displayName: 'Shop owner',
+          },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+          timeout: 60000,
+          attestation: 'none',
+        },
+      });
+
+      if (!credential) return false;
+      write({ id: b64(credential.rawId), pin: btoa(pin) });
+      render();
+      if (window.toast) toast('Fingerprint on ho gaya');
+      return true;
+    } catch (e) {
+      if (window.toast) toast(e.message || 'Fingerprint on nahi hua', true);
+      return false;
+    }
+  }
+
+  async function unlock() {
+    const saved = read();
+    if (!saved) return false;
+    try {
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: randomChallenge(),
+          rpId: location.hostname,
+          allowCredentials: [{ type: 'public-key', id: fromB64(saved.id) }],
+          userVerification: 'required',
+          timeout: 60000,
+        },
+      });
+      if (!assertion) return false;
+      await api('/api/owner/login', { method: 'POST', body: JSON.stringify({ pin: atob(saved.pin) }) });
+      await enterApp();
+      return true;
+    } catch (e) {
+      if (window.toast) toast('Fingerprint match nahi hui', true);
+      return false;
+    }
+  }
+
+  function render() {
+    const saved = read();
+    const ok = supported();
+
+    const loginBtn = document.getElementById('bioLogin');
+    if (loginBtn) loginBtn.classList.toggle('hidden', !(ok && saved));
+
+    const state = document.getElementById('bioState');
+    const enableBtn = document.getElementById('bioEnable');
+    const removeBtn = document.getElementById('bioRemove');
+    if (state) {
+      state.textContent = !ok
+        ? 'Is browser me fingerprint support nahi hai (Chrome me kholo).'
+        : saved ? 'Fingerprint on hai — login screen par button dikhega.' : 'Fingerprint off hai.';
+    }
+    if (enableBtn) enableBtn.classList.toggle('hidden', !ok || Boolean(saved));
+    if (removeBtn) removeBtn.classList.toggle('hidden', !saved);
+  }
+
+  document.addEventListener('DOMContentLoaded', render);
+  setTimeout(render, 400);
+
+  const loginBtn = document.getElementById('bioLogin');
+  if (loginBtn) loginBtn.addEventListener('click', unlock);
+
+  const enableBtn = document.getElementById('bioEnable');
+  if (enableBtn) enableBtn.addEventListener('click', enable);
+
+  const removeBtn = document.getElementById('bioRemove');
+  if (removeBtn) removeBtn.addEventListener('click', () => {
+    write(null);
+    render();
+    if (window.toast) toast('Fingerprint hata diya');
+  });
 })();
 </script>
 </body>
