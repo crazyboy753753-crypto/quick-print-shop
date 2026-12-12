@@ -465,6 +465,19 @@ app.get('/api/diag', (req, res) => {
   }
 });
 
+
+/* the phone app asks this to know if a new order arrived (no personal data) */
+app.get('/api/orders/latest', (req, res) => {
+  try {
+    const since = String(req.query.since || '');
+    const orders = (engine.call('GET', '/api/owner/orders', { status: 'all' }, {}).body || {}).orders || [];
+    const fresh = orders.filter((o) => o.status !== 'cancelled' && (!since || o.createdAt > since));
+    res.json({ count: fresh.length, latestAt: orders.length ? orders[0].createdAt : since });
+  } catch (e) {
+    res.json({ count: 0, latestAt: '' });
+  }
+});
+
 app.all('/api/*', (req, res) => {
   const isOwnerApi = req.path.startsWith('/api/owner/');
   if (isOwnerApi && !isSignedIn(req)) return res.status(401).json({ error: 'Signed out' });
@@ -502,4 +515,3 @@ bootEngine().then(() => {
     console.log('Data folder: ' + DATA_DIR);
   });
 });
-
