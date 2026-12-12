@@ -510,7 +510,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
 .nav-item:active { opacity: .7; }
 
 .canvas-wrap { margin-top: 12px; background: #eef0f6; border-radius: 12px; padding: 10px; display: flex; justify-content: center; }
-.canvas-wrap canvas { display: block; max-height: 230px; max-width: 100%; width: auto; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(20,22,28,.08); }
+.canvas-wrap canvas { display: block; max-height: 260px; max-width: 100%; width: auto; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(20,22,28,.08); }
 
 /* screens sit inside the shell */
 .app-main .card { margin-top: 0; margin-bottom: 12px; }
@@ -796,25 +796,14 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
 
   <header class="appbar">
     <div class="appbar-inner">
-      <button class="brand-btn" id="brandBtn" title="Shop profile">
+      <div class="brand-btn" style="cursor:default">
         <div class="brand-mark sm" id="brandMark">QP</div>
         <div class="brand-text">
           <strong id="shopName">Quick Print Shop</strong>
           <span id="appSubtitle">Owner dashboard</span>
         </div>
-      </button>
+      </div>
       <div class="spacer"></div>
-      <button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" />
-          <circle cx="16" cy="7" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="17" r="2" />
-        </svg>
-      </button>
-      <button class="iconbtn" id="logoutBtn" title="Log out" aria-label="Log out">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 17l5-5-5-5M20 12H9M12 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6" />
-        </svg>
-      </button>
     </div>
   </header>
 
@@ -1073,7 +1062,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
     </section>
 
     <!-- ========================================================= udhar -->
-    <section id="tab-format" class="screen hidden" style="padding-bottom:96px">
+    <section id="tab-format" class="screen hidden">
     <div class="screen-head">
       <h1>Print format</h1>
       <p>Passport photos and Aadhaar cards, ready to print on A4.</p>
@@ -1150,6 +1139,13 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
       </div>
 
       <div class="summary-row" id="pfStats"></div>
+
+      <div class="card" id="walletCard">
+        <div class="card-head"><h2>Wallet</h2></div>
+        <div class="kv"><span>Aaj ki kamai</span><span id="walletToday">₹0</span></div>
+        <div class="kv"><span>Aaj ka cash</span><span id="walletCash">₹0</span></div>
+        <div class="kv"><span>Udhar baaki</span><span id="walletUdhar">₹0</span></div>
+      </div>
 
       <div class="card">
         <div class="card-head"><h2>Quick actions</h2></div>
@@ -4236,10 +4232,9 @@ async function logout() {
   await fetch('/api/owner/logout', { method: 'POST' });
   location.reload();
 }
-const settingsBtn = $('#settingsBtn');
-if (settingsBtn) settingsBtn.addEventListener('click', () => switchTab('settings'));
-$('#logoutBtn').addEventListener('click', logout);
-$('#logoutBtn2').addEventListener('click', logout);
+
+const lb2 = $('#logoutBtn2');
+if (lb2) lb2.addEventListener('click', logout);
 
 async function enterApp() {
   $('#loginView').classList.add('hidden');
@@ -6135,6 +6130,14 @@ function renderProfile() {
   ].filter(Boolean).join('');
 
   const st = d.stats;
+  const walletToday = $('#walletToday');
+  if (walletToday) {
+    walletToday.textContent = money(st.todaySales || 0);
+    const cashBox = $('#walletCash');
+    if (cashBox) cashBox.textContent = money(st.todayCollection || st.todaySales || 0);
+    const udharBox = $('#walletUdhar');
+    if (udharBox) udharBox.textContent = money(st.udharOutstanding || 0);
+  }
   $('#pfStats').innerHTML = `
     <div class="sum-card"><b>${money(st.todaySales)}</b><span>Daily income</span></div>
     <div class="sum-card ${st.udharOutstanding ? 'alert' : ''}"><b>${money(st.udharOutstanding)}</b><span>Udhar out</span></div>
