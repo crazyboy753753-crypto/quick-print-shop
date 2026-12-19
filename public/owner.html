@@ -4346,9 +4346,12 @@ function applyShop(data) {
 function renderDashBills() {
   const box = $('#dashRecentBills');
   if (!box) return;
-  const bills = ((S.data && S.data.recentBills) || []).slice(0, 5);
+  const today = new Date().toISOString().slice(0, 10);
+  const bills = ((S.data && S.data.recentBills) || [])
+    .filter((b) => (b.at || '').slice(0, 10) === today)
+    .slice(0, 6);
   if (!bills.length) {
-    box.innerHTML = '<p class="small muted" style="padding:6px 0">No bills yet today. Tap “New bill”.</p>';
+    box.innerHTML = '<p class="small muted" style="padding:6px 0">No bills today.</p>';
     return;
   }
   box.innerHTML = bills.map((b) => `
