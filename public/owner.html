@@ -871,6 +871,7 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
       <div class="stats" id="statsRow">
         <div class="stat"><b id="statCollection">₹0</b><span>Daily income</span></div>
         <div class="stat"><b id="statSales">₹0</b><span>Billed today</span></div>
+        <div class="stat"><b id="statReceived">₹0</b><span>Received from customers</span></div>
         <div class="stat"><b id="statUdhar">₹0</b><span>Udhar out</span></div>
         <div class="stat" id="statPendingCard"><b id="statPending">0</b><span>Orders pending</span></div>
         <div class="stat" id="statReadyCard"><b id="statReady">0</b><span>Ready to collect</span></div>
@@ -1105,6 +1106,15 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
 
       <div class="fmt-grid">
         <div><span class="lbl">Pieces per photo</span><input type="number" id="ppCount" value="5" min="1" max="40" /></div>
+        <div><span class="lbl">Photos in one line</span>
+          <select id="ppPerRow">
+            <option value="6" selected>6</option>
+            <option value="5">5</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+      </div>
+      <div class="fmt-grid">
         <div><span class="lbl">Background</span>
           <select id="ppBg">
             <option value="none">Keep original</option>
@@ -4359,6 +4369,8 @@ function renderStats() {
   const st = S.data.stats;
   $('#statSales').textContent = money(st.todaySales);
   $('#statCollection').textContent = money(st.todayCollection);
+  const rec = $('#statReceived');
+  if (rec) rec.textContent = money(Math.max(0, (st.todayCollection || 0) - (st.todaySales || 0)));
   $('#statPending').textContent = st.pendingOrders;
   $('#statReady').textContent = st.readyOrders;
   $('#statUdhar').textContent = money(st.udharOutstanding);
@@ -5965,6 +5977,31 @@ function initials(name) {
   return String(name || '?').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
 }
 
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest && e.target.closest('[data-receive]');
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const id = btn.getAttribute('data-receive');
+  const name = btn.getAttribute('data-name') || 'Customer';
+  const bal = Number(btn.getAttribute('data-bal')) || 0;
+  openForm({
+    title: `Payment received from ${name}`,
+    fields: [
+      { key: 'amount', label: 'Amount received ₹', type: 'number', value: bal, step: '1' },
+      { key: 'mode', label: 'Mode', type: 'select', value: 'cash', options: [{ value: 'cash', label: 'Cash' }, { value: 'upi', label: 'UPI' }, { value: 'card', label: 'Card' }] },
+      { key: 'note', label: 'Note (optional)' },
+    ],
+    submit: 'Save payment',
+    onSubmit: async (v) => {
+      if (!v.amount) throw new Error('Enter the amount received');
+      await api(`/api/owner/customers/${encodeURIComponent(id)}/payments`, { method: 'POST', body: JSON.stringify(v) });
+      toast('Payment received — udhar kam ho gaya');
+      await refreshAll();
+    },
+  });
+}, true);
+
 function renderUdhar() {
   const customers = (S.data && S.data.customers) || [];
   const total = customers.reduce((sum, c) => sum + c.balance, 0);
@@ -5991,6 +6028,7 @@ function renderUdhar() {
           ${c.creditScore != null ? `<span class="credit-chip ${c.creditScore >= 60 ? 'good' : c.creditScore >= 40 ? 'fair' : 'bad'}">Credit ${c.creditScore}/100 · ${esc(c.creditLabel || '')}</span>` : '<span class="credit-chip new">Credit score: no udhar yet</span>'}
         </span>
         <span class="udhar-amount ${c.balance > 0 ? 'low' : 'ok'}">${money(c.balance)}</span>
+        ${c.balance > 0 ? `<span class="recv-btn" data-receive="${esc(c.id)}" data-name="${esc(c.name)}" data-bal="${c.balance}">Received</span>` : ''}
         <span class="chev">›</span>
       </button>`).join('');
   }
@@ -6979,17 +7017,21 @@ checkSession();
     }
     if (statusBox) statusBox.textContent = state.ppPhotos.length + ' photo · ' + queue.length + ' pieces';
 
-    const gap = mm(5);
-    const perRow = Math.max(1, Math.floor((A4.w - mm(14) + gap) / (PASSPORT.w + gap)));
+    const perRowWanted = Math.max(1, Math.min(6, Number((document.getElementById('ppPerRow') || {}).value) || 6));
+    const gap = perRowWanted >= 6 ? mm(2) : mm(5);
+    const sideMargin = perRowWanted >= 6 ? mm(6) : mm(14);
+    const cellW = Math.min(PASSPORT.w, (A4.w - sideMargin * 2 - (perRowWanted - 1) * gap) / perRowWanted);
+    const cellH = Math.round(cellW * 45 / 35);
+    const perRow = perRowWanted;
     let placed = 0;
     let row = 0;
     while (placed < queue.length) {
       const inRow = Math.min(perRow, queue.length - placed);
-      const rowWidth = inRow * PASSPORT.w + (inRow - 1) * gap;
+      const rowWidth = inRow * cellW + (inRow - 1) * gap;
       const startX = Math.round((A4.w - rowWidth) / 2);
-      const y = mm(15) + row * (PASSPORT.h + gap);
+      const y = mm(15) + row * (cellH + gap);
       for (let i = 0; i < inRow; i++) {
-        drawCover(ctx, queue[placed + i], { x: startX + i * (PASSPORT.w + gap), y, w: PASSPORT.w, h: PASSPORT.h });
+        drawCover(ctx, queue[placed + i], { x: startX + i * (cellW + gap), y, w: cellW, h: cellH });
       }
       placed += inRow;
       row++;
