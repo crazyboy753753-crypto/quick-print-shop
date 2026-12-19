@@ -849,6 +849,11 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
         </div>
         <button class="btn primary" id="newOrderBtn">+ New order</button>
       </div>
+      <div class="range-tabs" id="orderTabs">
+        <button class="range-tab active" data-range="today">Today</button>
+        <button class="range-tab" data-range="prev">Previous</button>
+        <button class="range-tab" data-range="all">All</button>
+      </div>
       <div class="filters" id="orderFilters">
         <button data-status="pending" class="active">Pending</button>
         <button data-status="printing">Printing</button>
@@ -1025,6 +1030,11 @@ table.list .pill { font-size: 11px; padding: 2px 8px; }
           <p>Every bill you saved. Open one to see, print or send it.</p>
         </div>
         <button class="btn primary" id="newBillBtn">+ New bill</button>
+      </div>
+      <div class="range-tabs" id="billTabs">
+        <button class="range-tab active" data-range="today">Today</button>
+        <button class="range-tab" data-range="prev">Previous</button>
+        <button class="range-tab" data-range="all">All</button>
       </div>
       <label class="field"><input type="text" id="billSearch" placeholder="Search bill number, customer or phone…" /></label>
       <div id="billList"></div>
@@ -4388,13 +4398,33 @@ async function loadOrders() {
 
 /* ================================================================= orders */
 
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest && e.target.closest('#orderTabs [data-range]');
+  if (!tab) return;
+  S.orderRange = tab.getAttribute('data-range');
+  renderOrders();
+});
+
 function renderOrders() {
   const list = $('#orderList');
   if (!list) return;
-  $('#orderEmpty').classList.toggle('hidden', S.orders.length > 0);
+  const today = new Date().toISOString().slice(0, 10);
+  const range = S.orderRange || 'today';
+  const all = S.orders || [];
+  const shown = range === 'all' ? all : range === 'prev'
+    ? all.filter((o) => (o.createdAt || '').slice(0, 10) !== today)
+    : all.filter((o) => (o.createdAt || '').slice(0, 10) === today);
+
+  const tabs = $('#orderTabs');
+  if (tabs) tabs.querySelectorAll('[data-range]').forEach((t) => t.classList.toggle('active', t.getAttribute('data-range') === range));
+  const emptyBox = $('#orderEmpty');
+  if (emptyBox) {
+    emptyBox.classList.toggle('hidden', shown.length > 0);
+    if (!shown.length) emptyBox.textContent = range === 'today' ? 'Aaj koi order nahi. “Previous” dekho.' : 'No orders here yet.';
+  }
   const labels = (S.data && S.data.statusLabel) || {};
 
-  list.innerHTML = S.orders.map((o) => {
+  list.innerHTML = shown.map((o) => {
     const phone = (o.customer.phone || '').replace(/\D/g, '');
     const wa = phone.length === 10 ? '91' + phone : phone;
     const hasFiles = (o.items || []).some((i) => i.fileId);
@@ -5223,10 +5253,35 @@ async function loadBills() {
   }
 }
 
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest && e.target.closest('#billTabs [data-range]');
+  if (!tab) return;
+  S.billRange = tab.getAttribute('data-range');
+  renderBills();
+});
+
 function renderBills() {
   const box = $('#billList');
-  $('#billEmpty').classList.toggle('hidden', S.bills.length > 0);
-  box.innerHTML = S.bills.map((b) => `
+  const today = new Date().toISOString().slice(0, 10);
+  const range = S.billRange || 'today';
+  const all = S.bills || [];
+  const list = range === 'all' ? all : range === 'prev'
+    ? all.filter((b) => (b.at || '').slice(0, 10) !== today)
+    : all.filter((b) => (b.at || '').slice(0, 10) === today);
+
+  const tabs = $('#billTabs');
+  if (tabs) tabs.querySelectorAll('[data-range]').forEach((t) => t.classList.toggle('active', t.getAttribute('data-range') === range));
+
+  const empty = $('#billEmpty');
+  if (empty) {
+    empty.classList.toggle('hidden', list.length > 0);
+    if (!list.length) {
+      empty.innerHTML = range === 'today' && all.length
+        ? 'Aaj koi bill nahi. <b>Previous bills</b> dekho.'
+        : 'No bills yet. Tap “+ New bill” to make one.';
+    }
+  }
+  box.innerHTML = list.map((b) => `
     <article class="order-card bill-row" data-bill="${esc(b.id)}">
       <div class="order-head">
         <span class="order-id">${esc(b.no)}</span>
@@ -6077,7 +6132,11 @@ async function openCustomerPanel(id) {
     label: `Bill ${b.no}`, sub: b.items.map((i) => i.name).join(', '),
   }));
   data.payments.forEach((p) => rows.push({
-    at: p.at, kind: 'pay', amount: p.amount, label: 'Payment received', sub: p.mode.toUpperCase() + (p.note ? ' · ' + p.note : ''),
+    at: p.at,
+    kind: p.amount < 0 ? 'out' : 'pay',
+    amount: Math.abs(p.amount),
+    label: p.amount < 0 ? 'Payment sent' : 'Payment received',
+    sub: p.mode.toUpperCase() + (p.note ? ' · ' + p.note : ''),
   }));
   rows.sort((a, b) => (a.at < b.at ? 1 : -1));
 
@@ -6099,8 +6158,8 @@ async function openCustomerPanel(id) {
         </div>
 
         <div class="balance-box ${data.balance > 0 ? 'due' : 'clear'}">
-          <span>${data.balance > 0 ? 'Pending udhar' : 'All settled'}</span>
-          <b>${money(data.balance)}</b>
+          <span>${data.balance > 0 ? 'Pending udhar' : data.balance < 0 ? 'Advance paid' : 'All settled'}</span>
+          <b>${money(Math.abs(data.balance))}</b>
         </div>
 
         <div class="credit-box">
@@ -6131,8 +6190,8 @@ async function openCustomerPanel(id) {
                 <span class="muted small">${esc(r.sub)}</span>
               </div>
               <div class="stmt-right">
-                <span class="${r.kind === 'pay' ? 'ok' : r.payment === 'udhar' ? 'low' : 'muted'}">
-                  ${r.kind === 'pay' ? '− ' + money(r.amount) : money(r.total)}
+                <span class="${r.kind === 'pay' ? 'ok' : r.kind === 'out' ? 'low' : r.payment === 'udhar' ? 'low' : 'muted'}">
+                  ${r.kind === 'pay' ? '− ' + money(r.amount) : r.kind === 'out' ? '+ ' + money(r.amount) : money(r.total)}
                 </span>
                 <span class="muted small">${esc(fmtDate(r.at))}</span>
               </div>
@@ -6160,6 +6219,29 @@ async function openCustomerPanel(id) {
         if (!v.amount) throw new Error('Enter the amount received');
         await api(`/api/owner/customers/${encodeURIComponent(id)}/payments`, { method: 'POST', body: JSON.stringify(v) });
         toast('Payment recorded');
+        await refreshAll();
+        openCustomerPanel(id);
+      },
+    });
+  });
+
+  const payOut = $('#cuPayOut');
+  if (payOut) payOut.addEventListener('click', () => {
+    openForm({
+      title: `Money given back to ${c.name}`,
+      fields: [
+        { key: 'amount', label: 'Amount paid back ₹', type: 'number', value: data.balance < 0 ? Math.abs(data.balance) : 0, step: '1' },
+        { key: 'mode', label: 'Mode', type: 'select', value: 'cash', options: [{ value: 'cash', label: 'Cash' }, { value: 'upi', label: 'UPI' }, { value: 'card', label: 'Card' }] },
+        { key: 'note', label: 'Note (optional)' },
+      ],
+      submit: 'Save payment sent',
+      onSubmit: async (v) => {
+        if (!v.amount) throw new Error('Enter the amount');
+        await api(`/api/owner/customers/${encodeURIComponent(id)}/payments`, {
+          method: 'POST',
+          body: JSON.stringify({ amount: v.amount, mode: v.mode, note: v.note, direction: 'out' }),
+        });
+        toast('Payment sent — advance clear ho gaya');
         await refreshAll();
         openCustomerPanel(id);
       },
