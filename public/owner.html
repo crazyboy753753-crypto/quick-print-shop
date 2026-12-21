@@ -4963,7 +4963,8 @@ function openPriceList() {
   const c = catalog();
   const all = []
     .concat(c.printTypes.filter((p) => p.active).map((p) => ({ kind: 'print', id: p.id, name: p.name, price: p.pricePerPage, unit: 'page' })))
-    .concat(c.products.filter((p) => p.active).map((p) => ({ kind: 'product', id: p.id, name: p.name, price: p.price, unit: p.unit || 'pcs' })));
+    .concat(c.products.filter((p) => p.active).map((p) => ({ kind: 'product', id: p.id, name: p.name, price: p.price, unit: p.unit || 'pcs' })))
+    .concat((c.laminations || []).filter((l) => l.active !== false).map((l) => ({ kind: 'lam', id: l.id, name: l.name, price: l.price, unit: 'sheet' })));
 
   const rows = (q) => {
     const list = q ? all.filter((i) => i.name.toLowerCase().indexOf(q) >= 0) : all;
@@ -5000,7 +5001,14 @@ function openPriceList() {
     if (!btn) return;
     const [kind, id] = btn.dataset.pick.split(':');
     const c2 = catalog();
-    if (kind === 'product') {
+    if (kind === 'lam') {
+      const lam = (c2.laminations || []).find((x) => x.id === id);
+      if (lam) {
+        S.cart.push({ kind: 'custom', name: 'Lamination — ' + lam.name, qty: 1, rate: lam.price, unit: 'sheet', amount: lam.price, stockId: lam.stockId || null, consume: 0 });
+        renderCart();
+        toast('Lamination added');
+      }
+    } else if (kind === 'product') {
       const prod = c2.products.find((x) => x.id === id);
       if (prod) addProductToCart(prod);
     } else {
