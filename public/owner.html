@@ -4963,13 +4963,13 @@ function openPriceList() {
   const c = catalog();
   const all = []
     .concat(c.printTypes.filter((p) => p.active).map((p) => ({ kind: 'print', id: p.id, name: p.name, price: p.pricePerPage, unit: 'page' })))
-    .concat(c.products.filter((p) => p.active).map((p) => ({ kind: 'product', id: p.id, name: p.name, price: p.price, unit: p.unit || 'pcs' })))
-    .concat((c.laminations || []).filter((l) => l.active !== false).map((l) => ({ kind: 'lam', id: l.id, name: l.name, price: l.price, unit: 'sheet' })));
+
+    .concat(c.products.filter((p) => p.active).map((p) => ({ kind: 'product', id: p.id, name: p.name, price: p.price, unit: p.unit || 'pcs' })));
 
   const rows = (q) => {
     const list = q ? all.filter((i) => i.name.toLowerCase().indexOf(q) >= 0) : all;
     if (!list.length) return '<p class="small muted center" style="padding:18px 0">Your price list is empty — add items in Rates.</p>';
-    return list.map((i) => `<button class="scan-row" data-pick="${i.kind}:${i.id}">
+    return list.map((i) => `<button class="scan-row" data-pick="${i.kind}:${i.id}${i.lamId ? ':' + i.lamId : ''}">
         <span>${esc(i.name)}</span>
         <span class="muted small">${money(i.price)} / ${esc(i.unit)}</span>
       </button>`).join('');
@@ -4999,16 +4999,12 @@ function openPriceList() {
   root.querySelector('#plList').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-pick]');
     if (!btn) return;
-    const [kind, id] = btn.dataset.pick.split(':');
+    const parts = btn.dataset.pick.split(':');
+    const kind = parts[0];
+    const id = parts[1];
+    const lamId = parts[2] || null;
     const c2 = catalog();
-    if (kind === 'lam') {
-      const lam = (c2.laminations || []).find((x) => x.id === id);
-      if (lam) {
-        S.cart.push({ kind: 'custom', name: 'Lamination — ' + lam.name, qty: 1, rate: lam.price, unit: 'sheet', amount: lam.price, stockId: lam.stockId || null, consume: 0 });
-        renderCart();
-        toast('Lamination added');
-      }
-    } else if (kind === 'product') {
+    if (kind === 'product') {
       const prod = c2.products.find((x) => x.id === id);
       if (prod) addProductToCart(prod);
     } else {
@@ -5016,7 +5012,8 @@ function openPriceList() {
       if (pt) {
         const byPieces = pt.unit === 'pcs';
         const lot = byPieces ? Math.max(1, pt.pcsPerUnit || 1) : 1;
-        const lineAmount = byPieces ? lot * (pt.pricePerPage / lot) : pt.pricePerPage;
+        const lam = lamId ? (c2.laminations || []).find((x) => x.id === lamId) : null;
+        const lineAmount = (byPieces ? lot * (pt.pricePerPage / lot) : pt.pricePerPage) + (lam ? lam.price : 0);
         S.cart.push({
           kind: 'print',
           printTypeId: pt.id,
@@ -5029,9 +5026,11 @@ function openPriceList() {
           amount: Math.round(lineAmount * 100) / 100,
           stockId: pt.stockId,
           consume: pt.sheetsPerPage,
+          laminationId: lam ? lam.id : null,
+          laminationName: lam ? lam.name : '',
         });
         renderCart();
-        toast(pt.name + ' added');
+        toast(pt.name + (lam ? ' + ' + lam.name : '') + ' added');
       }
     }
   });
@@ -5196,7 +5195,7 @@ $('#saveBill').addEventListener('click', async () => {
   }
 
   const items = S.cart.map((l) => {
-    if (l.kind === 'print') return { kind: 'print', printTypeId: l.printTypeId, pages: Math.max(1, Math.round(num(l.qty, 1))), copies: 1 };
+    if (l.kind === 'print') return { kind: 'print', printTypeId: l.printTypeId, pages: Math.max(1, Math.round(num(l.qty, 1))), copies: 1, laminationId: l.laminationId || null };
     if (l.kind === 'product') return { kind: 'product', productId: l.productId, qty: l.qty, rate: l.rate };
     return { kind: 'custom', name: l.name, qty: l.qty, rate: l.rate, stockId: l.stockId, consume: l.consume };
   });

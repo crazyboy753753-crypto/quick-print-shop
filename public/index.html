@@ -241,12 +241,6 @@ function renderFiles() {
           ${state.cfg.printTypes.map((p) => `<option value="${p.id}" ${p.id === item.printTypeId ? 'selected' : ''}>${p.name} — ${rateLabel(p)}</option>`).join('')}
         </select>
       </label>
-      ${(state.cfg.laminations && state.cfg.laminations.length) ? `<label class="field"><span class="lbl">Lamination</span>
-        <select data-field="laminationId">
-          <option value="">No lamination</option>
-          ${state.cfg.laminations.map((l) => `<option value="${l.id}" ${l.id === item.laminationId ? 'selected' : ''}>${l.name} — ₹${l.price}</option>`).join('')}
-        </select>
-      </label>` : ''}
       ${(() => {
         const pt = state.cfg.printTypes.find((p) => p.id === item.printTypeId) || {};
         if (pt.unit === 'pcs') {
@@ -285,7 +279,6 @@ $('#fileList').addEventListener('change', (e) => {
     renderFiles();
     return;
   }
-  if (field === 'laminationId') { state.items[idx].laminationId = e.target.value || null; renderTotal(); return; }
   if (field === 'pages') state.items[idx].pages = Math.max(1, Number(e.target.value) || 1);
   if (field === 'copies') state.items[idx].copies = Math.max(1, Number(e.target.value) || 1);
   renderTotal();
@@ -294,6 +287,7 @@ $('#fileList').addEventListener('change', (e) => {
 $('#files').addEventListener('change', (e) => {
   const picked = Array.from(e.target.files || []);
   const firstType = state.cfg.printTypes[0];
+  // rows carry "printId|laminationId" in the picker
   picked.forEach((file) => {
     state.items.push({
       file,
@@ -329,7 +323,6 @@ $('#sendBtn').addEventListener('click', async () => {
         printTypeId: i.printTypeId,
         pages: i.pages,
         copies: i.copies,
-        laminationId: i.laminationId || null,
       })),
     }));
 
